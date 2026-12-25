@@ -257,11 +257,20 @@ body.sidebar-collapsed main,body.sidebar-collapsed footer{margin-left:0}
  body.sidebar-collapsed .sidebar{transform:translateX(-105%)}
 }
 @media(min-width:761px){body.sidebar-collapsed .sidebar{transform:translateX(-100%)}}
+
+/* Routed portfolio pages: prevent inactive modules from occupying layout space. */
+main [data-view][hidden] { display: none !important; }
+.side-link[aria-current="page"] { outline: none; }
+@media print {
+  .sidebar, header, .sidebar-backdrop { display: none !important; }
+  main, footer { margin-left: 0 !important; }
+}
+
 </style>
 </head>
 <body>
 <header><div class="container nav">
-<a class="brand" href="#home" data-view-target="overview"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
+<a class="brand" href="#home" data-view-target="overview" aria-label="Charles Beyond home"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
 <div class="header-context"><span class="header-context-dot"></span> DIGITAL SOLUTIONS PORTFOLIO</div>
 <button class="menu" id="menu" aria-label="Toggle sidebar navigation" aria-expanded="true" aria-controls="sidebar">☰</button>
 </div></header>
@@ -507,36 +516,135 @@ body.sidebar-collapsed main,body.sidebar-collapsed footer{margin-left:0}
 </main>
 <footer><div class="container foot"><span>© <span id="year"></span> Charles Beyond · Independent project showcase</span><span>Process knowledge · Practical technology · Measurable improvement</span></div></footer>
 <script>
-const menu=document.getElementById('menu');
-const sidebar=document.getElementById('sidebar');
-const sidebarBackdrop=document.getElementById('sidebarBackdrop');
-const viewTargets=[...document.querySelectorAll('[data-view-target]')];
-const viewSections=[...document.querySelectorAll('[data-view]')];
-function showPortfolioView(view,updateHash=true){
-  const allowed=['overview','workforce','deployment','pos','retail','case-studies','about','contact'];
-  if(!allowed.includes(view))view='overview';
-  viewSections.forEach(section=>{section.hidden=section.dataset.view!==view;});
-  viewTargets.forEach(button=>button.classList.toggle('active',button.dataset.viewTarget===view));
-  document.body.classList.remove('sidebar-collapsed');
-  sidebar.classList.remove('mobile-open');sidebarBackdrop.classList.remove('show');
-  menu.setAttribute('aria-expanded','true');
-  if(updateHash){const hash=view==='overview'?'#home':'#'+view;history.replaceState(null,'',hash);}
-  window.scrollTo({top:0,behavior:'auto'});
+
+// Centralized portfolio navigation.
+// Each data-view group is shown as its own page; Overview contains only the
+// homepage, trust strip and solution architecture.
+const menu = document.getElementById('menu');
+const sidebar = document.getElementById('sidebar');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+const viewTargets = Array.from(document.querySelectorAll('[data-view-target]'));
+const viewSections = Array.from(document.querySelectorAll('main [data-view]'));
+
+const portfolioRoutes = {
+  home: 'overview',
+  overview: 'overview',
+  architecture: 'overview',
+  solution: 'workforce',
+  modules: 'workforce',
+  'dashboard-preview': 'workforce',
+  workforce: 'workforce',
+  'workforce-deployment-demo': 'deployment',
+  deployment: 'deployment',
+  'pos-demo': 'pos',
+  pos: 'pos',
+  'retail-dashboard': 'retail',
+  retail: 'retail',
+  'case-study': 'case-studies',
+  methodology: 'case-studies',
+  'case-studies': 'case-studies',
+  about: 'about',
+  contact: 'contact'
+};
+
+let activePortfolioView = 'overview';
+
+function closePortfolioSidebar() {
+  if (!sidebar || !sidebarBackdrop || !menu) return;
+  sidebar.classList.remove('mobile-open');
+  sidebarBackdrop.classList.remove('show');
+  menu.setAttribute('aria-expanded', 'false');
 }
-menu.addEventListener('click',()=>{
-  if(window.matchMedia('(max-width: 760px)').matches){
-    const open=sidebar.classList.toggle('mobile-open');sidebarBackdrop.classList.toggle('show',open);menu.setAttribute('aria-expanded',String(open));
-  }else{
-    document.body.classList.toggle('sidebar-collapsed');menu.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')));
+
+function showPortfolioView(view, options = {}) {
+  const allowed = ['overview', 'workforce', 'deployment', 'pos', 'retail', 'case-studies', 'about', 'contact'];
+  if (!allowed.includes(view)) view = 'overview';
+
+  activePortfolioView = view;
+
+  viewSections.forEach(section => {
+    const isActive = section.dataset.view === view;
+    section.hidden = !isActive;
+    section.setAttribute('aria-hidden', String(!isActive));
+  });
+
+  viewTargets.forEach(target => {
+    const isActive = target.dataset.viewTarget === view;
+    target.classList.toggle('active', isActive);
+    if (target.matches('button')) {
+      if (isActive) target.setAttribute('aria-current', 'page');
+      else target.removeAttribute('aria-current');
+    }
+  });
+
+  closePortfolioSidebar();
+
+  const hash = view === 'overview' ? '#home' : '#' + view;
+  if (options.history === 'push') {
+    history.pushState({ portfolioView: view }, '', hash);
+  } else if (options.history === 'replace') {
+    history.replaceState({ portfolioView: view }, '', hash);
+  }
+
+  if (options.scroll !== false) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+}
+
+function routeFromHash() {
+  const key = (window.location.hash || '#home').slice(1).toLowerCase();
+  return portfolioRoutes[key] || 'overview';
+}
+
+// Sidebar toggle: desktop collapses the rail; mobile opens it as a drawer.
+menu.addEventListener('click', () => {
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    const open = !sidebar.classList.contains('mobile-open');
+    sidebar.classList.toggle('mobile-open', open);
+    sidebarBackdrop.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  } else {
+    const collapsed = document.body.classList.toggle('sidebar-collapsed');
+    menu.setAttribute('aria-expanded', String(!collapsed));
   }
 });
-sidebarBackdrop.addEventListener('click',()=>{sidebar.classList.remove('mobile-open');sidebarBackdrop.classList.remove('show');menu.setAttribute('aria-expanded','false');});
-viewTargets.forEach(button=>button.addEventListener('click',()=>showPortfolioView(button.dataset.viewTarget)));
-window.addEventListener('hashchange',()=>{const key=location.hash.replace('#','');const map={home:'overview',solution:'workforce',modules:'workforce','dashboard-preview':'workforce','workforce-deployment-demo':'deployment','pos-demo':'pos','retail-dashboard':'retail','case-study':'case-studies',methodology:'case-studies',about:'about',contact:'contact',architecture:'overview'};showPortfolioView(map[key]||key||'overview',false);});
-const initialKey=location.hash.replace('#','');
-const initialMap={home:'overview',architecture:'overview',solution:'workforce',modules:'workforce','dashboard-preview':'workforce','workforce-deployment-demo':'deployment','pos-demo':'pos','retail-dashboard':'retail','case-study':'case-studies',methodology:'case-studies',about:'about',contact:'contact'};
-showPortfolioView(initialMap[initialKey]||initialKey||'overview',false);
-document.getElementById('year').textContent=new Date().getFullYear();
+
+sidebarBackdrop.addEventListener('click', closePortfolioSidebar);
+
+viewTargets.forEach(target => {
+  target.addEventListener('click', event => {
+    event.preventDefault();
+    showPortfolioView(target.dataset.viewTarget, { history: 'push' });
+  });
+});
+
+// Keep the homepage calls-to-action working while routing to their own modules.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  if (link.hasAttribute('data-view-target')) return;
+  link.addEventListener('click', event => {
+    const key = link.getAttribute('href').slice(1).toLowerCase();
+    const destination = portfolioRoutes[key];
+    if (!destination) return;
+    event.preventDefault();
+    showPortfolioView(destination, { history: 'push' });
+  });
+});
+
+window.addEventListener('popstate', () => {
+  showPortfolioView(routeFromHash(), { scroll: true });
+});
+
+window.addEventListener('hashchange', () => {
+  showPortfolioView(routeFromHash(), { scroll: true });
+});
+
+// Normalize old deep links (such as #architecture) to a clean page route.
+// This also prevents the browser from jumping down into the middle of a page.
+const initialView = routeFromHash();
+showPortfolioView(initialView, { history: 'replace', scroll: true });
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
 
 const demoSets={
  all:{month:{head:248,att:'96.4%',leave:32,pending:8,ops:92,sec:118,admin:38},week:{head:248,att:'97.1%',leave:9,pending:3,ops:92,sec:118,admin:38}},
