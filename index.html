@@ -154,12 +154,29 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 .improvement-footnote{margin:14px 2px 0;color:#c6d4e5;font-size:10px;line-height:1.6}
 @media(max-width:760px){.improvement-showcase{padding:17px;border-radius:15px}.improvement-heading{display:block}.improvement-tag{display:inline-block;margin-top:12px}.improvement-grid{grid-template-columns:1fr}.improvement-summary{min-height:0}.roster-flow{gap:5px}.roster-flow span{font-size:8px;padding:6px}}
 
+
+.improvement-context{margin:0 0 12px;color:#64748b;font-size:10px;line-height:1.5;font-style:italic}
+
+
+/* Interactive workforce deployment and roster planning showcase */
+.deployment-demo{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.deploy-head{background:linear-gradient(110deg,#10243d,#173d63);color:#fff;padding:20px 23px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.deploy-head h3{margin:0;font-size:17px}.deploy-head p{margin:4px 0 0;color:#c5d6e8;font-size:11px}
+.deploy-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.deploy-controls select,.deploy-controls input{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font-size:11px}
+.deploy-body{padding:19px}.deploy-note{font-size:10px;color:#64748b;background:#f8fafd;border:1px dashed #cbd5e1;border-radius:8px;padding:9px 11px;margin-bottom:14px}
+.deploy-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.deploy-kpi{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fbfdff}.deploy-kpi span{display:block;color:var(--muted);font-size:9px;font-weight:800}.deploy-kpi strong{display:block;color:var(--navy);font-size:23px;margin-top:5px}.deploy-kpi small{color:var(--teal);font-size:9px}
+.deploy-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:13px}.deploy-panel{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.deploy-panel h4{margin:0 0 4px;color:var(--navy);font-size:12px}.deploy-panel>p{margin:0 0 12px;color:var(--muted);font-size:10px}
+.deploy-table{width:100%;border-collapse:collapse;font-size:10px}.deploy-table th,.deploy-table td{text-align:left;padding:8px 6px;border-bottom:1px solid #edf1f6}.deploy-table th{font-size:9px;color:var(--muted)}.deploy-status{font-size:9px;font-weight:800;border-radius:20px;padding:4px 7px;background:#e7f8f3;color:#087568}.deploy-status.vacant{background:#fff4e5;color:#a45a00}.deploy-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.deploy-actions button{border:1px solid #cbd5e1;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;background:#fff;color:var(--navy);cursor:pointer}.deploy-actions button.primary{background:var(--blue);border-color:var(--blue);color:#fff}.deploy-actions button:disabled{opacity:.45;cursor:not-allowed}.deploy-message{min-height:17px;margin-top:9px;color:#087568;font-size:10px;font-weight:700}
+.roster-flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0}.roster-step{border:1px solid var(--line);background:#f8fafd;border-radius:8px;padding:8px 10px;font-size:9px;font-weight:900;color:#31577b}.roster-arrow{color:#168b82;font-weight:900}.roster-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.roster-summary div{background:#f8fafd;border:1px solid var(--line);border-radius:9px;padding:10px}.roster-summary small{display:block;color:var(--muted);font-size:9px}.roster-summary b{display:block;color:var(--navy);font-size:17px;margin-top:3px}
+@media(max-width:800px){.deploy-kpis{grid-template-columns:1fr 1fr}.deploy-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.deploy-body{padding:12px}.deploy-kpi strong{font-size:20px}.roster-summary{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
 <header><div class="container nav">
 <a class="brand" href="#home"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
-<nav class="links" id="links"><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#pos-demo">POS Demo</a><a href="#retail-dashboard">Retail Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="links" id="links"><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#workforce-deployment-demo">Deployment Demo</a><a href="#pos-demo">POS Demo</a><a href="#retail-dashboard">Retail Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Discuss a project ↗</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
 <main id="home">
@@ -207,7 +224,40 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div></section>
 
 
-<section class="tint" id="pos-demo"><div class="container"><div class="kicker">04 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
+
+<section class="tint" id="workforce-deployment-demo"><div class="container">
+<div class="kicker">04 · Workforce deployment and planning</div>
+<h2 class="title">Explore the daily deployment and monthly roster workflow.</h2>
+<p class="intro">Try a guided sample of how workforce requirements move from planning to allocation, validation and management visibility. The terminology is industry-neutral; the original implementation was developed around a security operations use case.</p>
+<div class="deployment-demo">
+  <div class="deploy-head"><div><h3>Charles Beyond · Workforce Deployment Overview</h3><p>Interactive management demonstration · Daily deployment and monthly planning</p></div><div class="deploy-controls"><select id="wdDepartment" aria-label="Select department"><option value="all">All departments</option><option value="operations">Operations</option><option value="security">Security</option><option value="admin">Administration</option></select><select id="wdShift" aria-label="Select shift"><option value="day">Day shift</option><option value="night">Night shift</option></select></div></div>
+  <div class="deploy-body">
+    <div class="deploy-note"><b>Demonstration environment.</b> All names, counts, assignments and dates are fictional sample data. Actions below simulate the workflow in this browser only; they do not update employee records or publish a real roster.</div>
+    <div class="deploy-kpis">
+      <div class="deploy-kpi"><span>REQUIRED WORKFORCE</span><strong id="wdRequired">26</strong><small>Sample deployment target</small></div>
+      <div class="deploy-kpi"><span>ASSIGNED PERSONNEL</span><strong id="wdAssigned">24</strong><small id="wdAssignedNote">Ready for deployment</small></div>
+      <div class="deploy-kpi"><span>DEPLOYMENT COVERAGE</span><strong id="wdCoverage">92.3%</strong><small>Assigned ÷ required</small></div>
+      <div class="deploy-kpi"><span>OPEN REQUIREMENTS</span><strong id="wdVacancies">2</strong><small>Unfilled assignments</small></div>
+    </div>
+    <div class="deploy-grid">
+      <div class="deploy-panel"><h4>Daily workforce allocation</h4><p>Sample assignment view by operational area</p>
+        <table class="deploy-table"><thead><tr><th>WORK AREA</th><th>REQUIRED</th><th>ASSIGNED</th><th>STATUS</th></tr></thead><tbody id="wdRows"></tbody></table>
+        <div class="deploy-actions"><button class="primary" id="wdGenerate" type="button">Generate deployment draft</button><button id="wdValidate" type="button" disabled>Validate allocation</button><button id="wdPublish" type="button" disabled>Confirm deployment</button></div>
+        <div class="deploy-message" id="wdMessage" aria-live="polite">Select a department and shift, then generate a draft.</div>
+      </div>
+      <div class="deploy-panel"><h4>Monthly roster planning</h4><p>One-click workflow for structured monthly schedule preparation</p>
+        <div class="roster-flow"><span class="roster-step">SELECT MONTH</span><span class="roster-arrow">→</span><span class="roster-step">GENERATE DRAFT</span><span class="roster-arrow">→</span><span class="roster-step">VALIDATE</span><span class="roster-arrow">→</span><span class="roster-step">PUBLISH</span></div>
+        <div class="deploy-controls"><input id="wdMonth" type="month" aria-label="Select roster month" value="2027-01"></div>
+        <div class="roster-summary"><div><small>ROSTER RECORDS</small><b id="wdRosterRecords">248</b></div><div><small>VALIDATION ISSUES</small><b id="wdRosterIssues">0</b></div><div><small>ROSTER STATUS</small><b id="wdRosterStatus">Not started</b></div></div>
+        <div class="deploy-actions"><button class="primary" id="wdRosterGenerate" type="button">Generate roster draft</button><button id="wdRosterValidate" type="button" disabled>Validate roster</button><button id="wdRosterPublish" type="button" disabled>Publish demo roster</button></div>
+        <div class="deploy-message" id="wdRosterMessage" aria-live="polite">Choose a month to begin the sample workflow.</div>
+      </div>
+    </div>
+    <div class="demo-foot"><span>Workflow preview · Drafting · Validation · Controlled confirmation</span><span>Illustrative output only · No live employee data</span></div>
+  </div>
+</div></div></section>
+
+<section class="tint" id="pos-demo"><div class="container"><div class="kicker">05 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
 <div class="pos-shell"><div class="pos-head"><div><h3>Charles Beyond · POS & Inventory</h3><p>Retail operations demo · Interactive sample environment</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pos-status">DEMO MODE</span><button class="pos-reset" id="posReset" type="button">Reset demo</button></div></div>
 <div class="pos-body"><div class="pos-warning"><b>Demonstration only.</b> Sample products, prices and transactions are fictional. This browser-based prototype does not process real payments, connect to a cash drawer or save transactions to a live database.</div>
 <div class="pos-kpis"><div class="pos-kpi"><span>DEMO SALES TODAY</span><strong id="posSales">₱12,450</strong></div><div class="pos-kpi"><span>TRANSACTIONS</span><strong id="posTransactions">38</strong></div><div class="pos-kpi"><span>PRODUCTS</span><strong id="posProductCount">6</strong></div><div class="pos-kpi"><span>LOW STOCK ITEMS</span><strong id="posLowStock">2</strong></div></div>
@@ -219,7 +269,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 
 
 <section id="retail-dashboard"><div class="container">
-<div class="kicker">05 · Retail management intelligence</div>
+<div class="kicker">06 · Retail management intelligence</div>
 <h2 class="title">Turn daily transactions into management visibility.</h2>
 <p class="intro">A companion dashboard for the POS and inventory concept, showing how sales activity can be translated into revenue, transaction, product and stock indicators.</p>
 <div class="retail-dashboard">
@@ -257,7 +307,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="star"><div class="starlabel"><strong>S</strong> SITUATION</div><p>Manual workforce administration and repetitive preparation tasks created avoidable effort, fragmented information and limited consolidated visibility.</p></div>
 <div class="star"><div class="starlabel"><strong>T</strong> TASK</div><p>Design a centralized solution to streamline workforce records, attendance and leave workflows, approvals and management reporting.</p></div>
 <div class="star"><div class="starlabel"><strong>A</strong> ACTION</div><p>Developed a web-based portal using Google Apps Script, Google Sheets, HTML, CSS and JavaScript, with role-aware access, workflow rules, validation and dashboard reporting.</p></div>
-<div class="star"><div class="starlabel"><strong>R</strong> RESULT</div><p>Delivered two practical workforce improvements: daily manning preparation reduced from more than 45 minutes to approximately 2–3 minutes, and monthly roster plotting streamlined through a one-click roster generator. The roster improvement is presented as a workflow outcome; no time-saving figure is claimed without a measured baseline.</p></div>
+<div class="star"><div class="starlabel"><strong>R</strong> RESULT</div><p>Delivered two practical workforce improvements: daily workforce deployment preparation reduced from more than 45 minutes to approximately 2–3 minutes, and monthly roster plotting streamlined through a one-click roster generator. The roster improvement is presented as a workflow outcome; no time-saving figure is claimed without a measured baseline.</p></div>
 </div>
 <div class="metric"><div class="metricbig">2<small>Flagship process improvements</small></div><div><b>From repetitive preparation to structured digital workflows.</b><p>Daily deployment preparation and monthly roster plotting are supported by dedicated generators, with validation, controlled publishing and management visibility.</p></div></div>
 </div></div></section>
@@ -268,11 +318,11 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="improvement-grid">
 <article class="improvement-card">
 <div class="improvement-cardtop"><span class="improvement-index">01</span><span class="improvement-type">DAILY DEPLOYMENT</span></div>
-<h4>Daily Manning Generator</h4>
-<p class="improvement-summary">Simplified daily post assignment and manning preparation through a structured digital workflow.</p>
+<h4>Daily Workforce Deployment Generator</h4><p class="improvement-context">Originally developed for security operations as a daily manning workflow; presented here as a workforce deployment solution for broader industry use.</p>
+<p class="improvement-summary">Simplified daily workforce allocation and deployment preparation through a structured digital workflow.</p>
 <div class="time-comparison"><div><span>BEFORE</span><strong>45+ min</strong><small>Manual preparation</small></div><div class="time-arrow" aria-hidden="true">→</div><div class="after-time"><span>AFTER</span><strong>2–3 min</strong><small>Digital preparation</small></div></div>
 <div class="improvement-outcome"><b>More than 93% less preparation time</b><span>Based on the reported before-and-after preparation times.</span></div>
-<ul><li>Assign personnel to operational posts</li><li>Tag leave and absence status</li><li>Generate a printable manning guide</li><li>Connect manual TETRA assignments with radio monitoring</li></ul>
+<ul><li>Allocate personnel to operational roles and work areas</li><li>Tag leave and absence status</li><li>Generate a structured daily deployment guide</li><li>Connect manual TETRA assignments with radio monitoring</li></ul>
 </article>
 <article class="improvement-card">
 <div class="improvement-cardtop"><span class="improvement-index">02</span><span class="improvement-type">MONTHLY PLANNING</span></div>
@@ -283,7 +333,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <ul><li>Generate a monthly roster draft</li><li>Apply defined shift patterns and roster rules</li><li>Validate records before publication</li><li>Support controlled publishing and employee visibility</li></ul>
 </article>
 </div>
-<p class="improvement-footnote">The daily manning time reduction is a reported operational result. The monthly roster generator is presented as a workflow improvement; a quantified time-saving claim will be added only after its manual and automated processing times are measured.</p>
+<p class="improvement-footnote">The daily workforce deployment time reduction is a reported operational result. The monthly roster generator is presented as a workflow improvement; a quantified time-saving claim will be added only after its manual and automated processing times are measured.</p>
 </div>
 <div class="cards" style="margin-top:22px"><div class="card"><div class="ico">D</div><h3>DFSS · Design for Six Sigma</h3><p>Design the solution around user needs, operational requirements, clear workflows and built-in controls from the outset.</p></div><div class="card"><div class="ico">K</div><h3>Kaizen-aligned mindset</h3><p>Look for practical, incremental improvements: reduce unnecessary steps, simplify work, standardize repeatable tasks and use feedback to refine the process over time.</p></div><div class="card"><div class="ico">↻</div><h3>Continuous improvement</h3><p>Review how the solution is used, identify friction points and make measured refinements while preserving accountability and process control.</p></div></div>
 <p class="methodnote">DMAIC and DFSS are the stated process-improvement methodologies. Kaizen is included as a continuous-improvement mindset and set of principles—not as a claimed certification or a formally completed Kaizen event. Quantified results should only be attributed to the specific process where they were measured.</p></div></section>
@@ -310,6 +360,38 @@ const demoSets={
 function updateDemo(){const dept=document.getElementById('demoDepartment').value,period=document.getElementById('demoPeriod').value,d=demoSets[dept][period];['Headcount','Attendance','Leave','Pending'].forEach((k,i)=>document.getElementById('demo'+k).textContent=[d.head,d.att,d.leave,d.pending][i]);const max=Math.max(d.ops,d.sec,d.admin,1);[['Operations',d.ops],['Security',d.sec],['Admin',d.admin]].forEach(([n,v])=>{document.getElementById('bar'+n).style.width=(v/max*100)+'%';document.getElementById('val'+n).textContent=v;});}
 document.getElementById('demoDepartment').addEventListener('change',updateDemo);document.getElementById('demoPeriod').addEventListener('change',updateDemo);
 
+
+
+// Workforce deployment and monthly roster demo: fictional, browser-only sample data.
+const wdAreas=[
+ {name:'Frontline Operations',required:8,assigned:8},
+ {name:'Guest Services',required:6,assigned:6},
+ {name:'Access & Control',required:7,assigned:6},
+ {name:'Mobile Response',required:5,assigned:4}
+];
+let wdDraft=false,wdValidated=false,wdPublished=false;
+function wdCurrentRows(){
+ const dept=document.getElementById('wdDepartment').value,shift=document.getElementById('wdShift').value;
+ const factor=dept==='security'?1:dept==='operations'?.72:dept==='admin'?.38:1;
+ return wdAreas.map((a,i)=>{let req=Math.max(1,Math.round(a.required*factor));let assigned=Math.min(req,Math.max(0,Math.round((a.assigned-(shift==='night'?(i===0?1:0):0))*factor)));return {name:a.name,required:req,assigned};}).filter(x=>dept==='all'||(dept==='security'&&['Access & Control','Mobile Response'].includes(x.name))||(dept==='operations'&&['Frontline Operations','Guest Services'].includes(x.name))||(dept==='admin'&&x.name==='Guest Services'));
+}
+function wdRender(){
+ const rows=wdCurrentRows(),req=rows.reduce((a,x)=>a+x.required,0),assigned=rows.reduce((a,x)=>a+x.assigned,0),vac=req-assigned;
+ document.getElementById('wdRequired').textContent=req;document.getElementById('wdAssigned').textContent=assigned;document.getElementById('wdCoverage').textContent=(req?assigned/req*100:0).toFixed(1)+'%';document.getElementById('wdVacancies').textContent=vac;
+ document.getElementById('wdAssignedNote').textContent=wdPublished?'Demo deployment confirmed':wdDraft?'Draft allocation created':'Ready for deployment';
+ document.getElementById('wdRows').innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${x.required}</td><td>${x.assigned}</td><td><span class="deploy-status ${x.assigned<x.required?'vacant':''}">${x.assigned<x.required?'Gap identified':'Covered'}</span></td></tr>`).join('');
+}
+document.getElementById('wdDepartment').addEventListener('change',()=>{wdDraft=false;wdValidated=false;wdPublished=false;document.getElementById('wdValidate').disabled=true;document.getElementById('wdPublish').disabled=true;document.getElementById('wdMessage').textContent='Filters changed. Generate a new deployment draft.';wdRender();});
+document.getElementById('wdShift').addEventListener('change',()=>{wdDraft=false;wdValidated=false;wdPublished=false;document.getElementById('wdValidate').disabled=true;document.getElementById('wdPublish').disabled=true;document.getElementById('wdMessage').textContent='Shift changed. Generate a new deployment draft.';wdRender();});
+document.getElementById('wdGenerate').addEventListener('click',()=>{wdDraft=true;wdValidated=false;wdPublished=false;document.getElementById('wdValidate').disabled=false;document.getElementById('wdPublish').disabled=true;document.getElementById('wdMessage').textContent='Draft generated. Review the allocation, then validate the requirements.';wdRender();});
+document.getElementById('wdValidate').addEventListener('click',()=>{if(!wdDraft)return;wdValidated=true;document.getElementById('wdPublish').disabled=false;const gap=Number(document.getElementById('wdVacancies').textContent);document.getElementById('wdMessage').textContent=gap?`Validation complete. ${gap} open requirement(s) flagged for management review.`:'Validation complete. All sample requirements are covered.';});
+document.getElementById('wdPublish').addEventListener('click',()=>{if(!wdValidated)return;wdPublished=true;document.getElementById('wdMessage').textContent='Demo deployment confirmed. This action changes only the on-screen demonstration state.';wdRender();});
+function wdRosterReset(){document.getElementById('wdRosterValidate').disabled=true;document.getElementById('wdRosterPublish').disabled=true;document.getElementById('wdRosterRecords').textContent='248';document.getElementById('wdRosterIssues').textContent='0';document.getElementById('wdRosterStatus').textContent='Not started';document.getElementById('wdRosterMessage').textContent='Month changed. Generate a new roster draft.';}
+document.getElementById('wdMonth').addEventListener('change',wdRosterReset);
+document.getElementById('wdRosterGenerate').addEventListener('click',()=>{if(!document.getElementById('wdMonth').value){document.getElementById('wdRosterMessage').textContent='Select a month first.';return;}document.getElementById('wdRosterRecords').textContent='248';document.getElementById('wdRosterIssues').textContent='0';document.getElementById('wdRosterStatus').textContent='Draft';document.getElementById('wdRosterValidate').disabled=false;document.getElementById('wdRosterPublish').disabled=true;document.getElementById('wdRosterMessage').textContent='Sample monthly roster draft generated. Proceed to validation.';});
+document.getElementById('wdRosterValidate').addEventListener('click',()=>{document.getElementById('wdRosterIssues').textContent='0';document.getElementById('wdRosterStatus').textContent='Validated';document.getElementById('wdRosterPublish').disabled=false;document.getElementById('wdRosterMessage').textContent='Validation passed in this demonstration. The sample roster is ready for controlled publishing.';});
+document.getElementById('wdRosterPublish').addEventListener('click',()=>{document.getElementById('wdRosterStatus').textContent='Published';document.getElementById('wdRosterMessage').textContent='Demo roster published. This is a visual simulation and does not publish a real employee roster.';});
+wdRender();
 
 // POS demo: client-side sample data only; no live payment or database connection.
 const posInitial=[
