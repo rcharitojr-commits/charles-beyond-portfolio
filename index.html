@@ -171,12 +171,70 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 @media(max-width:800px){.deploy-kpis{grid-template-columns:1fr 1fr}.deploy-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.deploy-body{padding:12px}.deploy-kpi strong{font-size:20px}.roster-summary{grid-template-columns:1fr 1fr}}
 
+
+
+/* Workforce command centre — management dashboard and monthly roster calendar */
+.wc-shell{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-top:22px}
+.wc-top{background:linear-gradient(110deg,#081a32,#142f50);color:#fff;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.wc-brand{display:flex;align-items:center;gap:11px}.wc-mark{width:38px;height:38px;border-radius:11px;background:#dceafe;color:#173d70;display:grid;place-items:center;font-weight:950}
+.wc-top h3{margin:0;font-size:16px}.wc-top p{margin:3px 0 0;color:#bdcde0;font-size:10px}
+.wc-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wc-live{font-size:9px;font-weight:900;letter-spacing:.08em;color:#8be0ce;border:1px solid #4a7a83;border-radius:30px;padding:6px 9px}
+.wc-tabs{display:flex;gap:5px;padding:12px 18px 0;background:#f7f9fc;border-bottom:1px solid var(--line)}
+.wc-tab{border:1px solid transparent;border-bottom:0;background:transparent;color:#64748b;padding:10px 13px;border-radius:9px 9px 0 0;font-size:11px;font-weight:850;cursor:pointer}
+.wc-tab.active{background:#fff;border-color:var(--line);color:#174b91}
+.wc-content{padding:18px}.wc-panel[hidden]{display:none}
+.wc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wc-filters{display:flex;gap:8px;flex-wrap:wrap}.wc-filters select,.wc-filters input{border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);padding:8px 10px;font-size:10px}
+.wc-range{font-size:10px;color:#64748b;font-weight:700}
+.wc-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.wc-kpi{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-width:0}
+.wc-kpi-head{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#64748b;font-size:9px;font-weight:850}
+.wc-kpi-icon{width:25px;height:25px;border-radius:8px;background:#edf3ff;color:#2864d7;display:grid;place-items:center;font-size:12px}
+.wc-kpi strong{display:block;color:#10243d;font-size:24px;line-height:1.2;margin:7px 0 3px}
+.wc-kpi small{font-size:9px;color:#168b82}
+.wc-main-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:12px;margin-top:12px}
+.wc-card{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;background:#fff}
+.wc-card-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:3px}
+.wc-card h4{font-size:12px;color:#10243d;margin:0}.wc-card-sub{font-size:9px;color:#64748b;margin:0 0 12px}
+.wc-table-wrap{overflow-x:auto}.wc-table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}
+.wc-table th,.wc-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #edf1f6}
+.wc-table th{font-size:8px;letter-spacing:.07em;color:#64748b}
+.wc-pill{display:inline-block;border-radius:20px;padding:4px 7px;font-size:8px;font-weight:900;background:#e7f8f3;color:#087568}
+.wc-pill.warn{background:#fff3df;color:#a45a00}.wc-pill.danger{background:#fff0f0;color:#b42318}
+.wc-util{display:flex;align-items:center;justify-content:center;gap:17px;min-height:155px;flex-wrap:wrap}
+.wc-donut{width:125px;height:125px;border-radius:50%;background:conic-gradient(#218b78 0 78%,#e7a23b 78% 92%,#e6edf5 92% 100%);position:relative;flex:0 0 auto}
+.wc-donut:after{content:"78%";position:absolute;inset:22px;background:#fff;border-radius:50%;display:grid;place-items:center;color:#10243d;font-size:24px;font-weight:950}
+.wc-legend{display:grid;gap:9px;font-size:9px;color:#526276}.wc-legend span{display:flex;align-items:center;gap:7px}.wc-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.wc-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.wc-bars{display:grid;gap:10px}.wc-bar-row{display:grid;grid-template-columns:82px 1fr 34px;gap:8px;align-items:center;font-size:9px;color:#526276}
+.wc-bar-track{height:9px;border-radius:20px;background:#edf2f8;overflow:hidden}.wc-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#2864d7,#64a4f5)}
+.wc-activity{display:grid;gap:10px}.wc-activity-item{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:start;font-size:9px;color:#526276}
+.wc-activity-icon{width:25px;height:25px;border-radius:8px;background:#edf3ff;color:#2864d7;display:grid;place-items:center;font-weight:900}
+.wc-activity-item b{display:block;color:#24364b;font-size:9px}.wc-activity-item time{color:#94a3b8;font-size:8px;white-space:nowrap}
+.wc-calendar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.wc-employee{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wc-employee select,.wc-employee input{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:10px;background:#fff;color:#182536}
+.wc-month-nav{display:flex;gap:6px;align-items:center}.wc-month-nav button{border:1px solid #d5deea;background:#fff;color:#173653;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;font-weight:800}
+.wc-month-label{font-size:13px;font-weight:900;color:#10243d;min-width:120px;text-align:center}
+.wc-roster-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.wc-roster-stat{background:#f8fafd;border:1px solid var(--line);border-radius:9px;padding:10px}.wc-roster-stat small{display:block;color:#64748b;font-size:8px;font-weight:850}.wc-roster-stat b{display:block;color:#10243d;font-size:17px;margin-top:3px}
+.wc-calendar-wrap{overflow-x:auto}.wc-calendar{width:100%;min-width:720px;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.wc-calendar th{font-size:9px;color:#64748b;padding:6px 3px;text-align:center}.wc-calendar td{vertical-align:top;background:#f7f9fc;border:1px solid #e5eaf1;border-radius:7px;padding:6px;height:65px}
+.wc-daynum{font-size:9px;color:#64748b;font-weight:800}.wc-shift{display:block;margin-top:5px;border-radius:5px;padding:4px 3px;text-align:center;font-size:8px;font-weight:900}
+.wc-shift.day{background:#e4efff;color:#2456a5}.wc-shift.night{background:#e9e5ff;color:#5b45a8}.wc-shift.rest{background:#e9eef3;color:#5d6b7b}.wc-shift.leave{background:#fff0d9;color:#a45a00}.wc-shift.sick{background:#ffe6e6;color:#b42318}
+.wc-week-total{background:#e9eef5!important;color:#34465c;font-size:9px;font-weight:850;text-align:center;vertical-align:middle!important}
+.wc-legend-row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:9px;color:#64748b}.wc-legend-row span{display:flex;align-items:center;gap:5px}
+.wc-roster-foot{font-size:9px;color:#64748b;background:#f8fafd;border:1px dashed #cbd5e1;border-radius:8px;padding:9px 11px;margin-top:10px}
+.wc-export{border:1px solid #cbd5e1;background:#fff;color:#173653;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:850;cursor:pointer}
+@media(max-width:1000px){.wc-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wc-main-grid,.wc-bottom-grid{grid-template-columns:1fr}.wc-kpis{grid-template-columns:repeat(2,1fr)}.wc-roster-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wc-content{padding:11px}.wc-top{padding:15px}.wc-kpi strong{font-size:21px}.wc-tabs{padding-left:8px}.wc-tab{padding:9px 8px;font-size:9px}}
+
 </style>
 </head>
 <body>
 <header><div class="container nav">
 <a class="brand" href="#home"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
-<nav class="links" id="links"><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#workforce-deployment-demo">Deployment Demo</a><a href="#pos-demo">POS Demo</a><a href="#retail-dashboard">Retail Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="links" id="links"><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#workforce-deployment-demo">Workforce Dashboard</a><a href="#pos-demo">POS Demo</a><a href="#retail-dashboard">Retail Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Discuss a project ↗</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
 <main id="home">
@@ -227,8 +285,8 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 
 <section class="tint" id="workforce-deployment-demo"><div class="container">
 <div class="kicker">04 · Workforce deployment and planning</div>
-<h2 class="title">Explore the daily deployment and monthly roster workflow.</h2>
-<p class="intro">Try a guided sample of how workforce requirements move from planning to allocation, validation and management visibility. The terminology is industry-neutral; the original implementation was developed around a security operations use case.</p>
+<h2 class="title">Explore the workforce command centre, daily deployment and monthly roster calendar.</h2>
+<p class="intro">Explore an interactive management dashboard and employee-level monthly roster calendar, alongside the guided deployment and roster-generation workflow. The terminology is industry-neutral; the original implementation was developed around a security operations use case.</p>
 <div class="deployment-demo">
   <div class="deploy-head"><div><h3>Charles Beyond · Workforce Deployment Overview</h3><p>Interactive management demonstration · Daily deployment and monthly planning</p></div><div class="deploy-controls"><select id="wdDepartment" aria-label="Select department"><option value="all">All departments</option><option value="operations">Operations</option><option value="security">Security</option><option value="admin">Administration</option></select><select id="wdShift" aria-label="Select shift"><option value="day">Day shift</option><option value="night">Night shift</option></select></div></div>
   <div class="deploy-body">
@@ -255,7 +313,67 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
     </div>
     <div class="demo-foot"><span>Workflow preview · Drafting · Validation · Controlled confirmation</span><span>Illustrative output only · No live employee data</span></div>
   </div>
-</div></div></section>
+</div>
+<div class="wc-shell" id="workforce-command-centre">
+  <div class="wc-top">
+    <div class="wc-brand"><span class="wc-mark">CB</span><div><h3>Charles Beyond · Workforce Command Centre</h3><p>Management overview · Deployment coverage · Monthly workforce schedule</p></div></div>
+    <div class="wc-top-right"><span class="wc-live">● INTERACTIVE DEMO</span><button class="wc-export" id="wcPrint" type="button">Print view</button></div>
+  </div>
+  <div class="wc-tabs" role="tablist" aria-label="Workforce management views">
+    <button class="wc-tab active" id="wcTabOverview" type="button" role="tab" aria-selected="true" aria-controls="wcOverview">Management Overview</button>
+    <button class="wc-tab" id="wcTabRoster" type="button" role="tab" aria-selected="false" aria-controls="wcRoster">Monthly Roster Calendar</button>
+  </div>
+  <div class="wc-content">
+    <section class="wc-panel" id="wcOverview" role="tabpanel" aria-labelledby="wcTabOverview">
+      <div class="wc-toolbar">
+        <div><div class="kicker" style="margin-bottom:4px">MANAGEMENT OVERVIEW</div><div class="wc-range" id="wcOverviewPeriod">Daily workforce deployment · Sample operating date</div></div>
+        <div class="wc-filters">
+          <input id="wcDate" type="date" value="2027-01-15" aria-label="Deployment date">
+          <select id="wcDepartment" aria-label="Filter department"><option value="all">All departments</option><option value="operations">Operations</option><option value="security">Security</option><option value="admin">Administration</option></select>
+          <select id="wcShift" aria-label="Filter shift"><option value="all">All shifts</option><option value="day">Day shift</option><option value="night">Night shift</option></select>
+        </div>
+      </div>
+      <div class="wc-kpis">
+        <div class="wc-kpi"><div class="wc-kpi-head">ACTIVE WORKFORCE <i class="wc-kpi-icon">♙</i></div><strong id="wcActive">248</strong><small>Illustrative active records</small></div>
+        <div class="wc-kpi"><div class="wc-kpi-head">FILL RATE <i class="wc-kpi-icon">◷</i></div><strong id="wcFill">92.3%</strong><small>Assigned vs. required</small></div>
+        <div class="wc-kpi"><div class="wc-kpi-head">PENDING ACTIONS <i class="wc-kpi-icon">◷</i></div><strong id="wcPending">18</strong><small>Awaiting review</small></div>
+        <div class="wc-kpi"><div class="wc-kpi-head">COMPLIANCE ALERTS <i class="wc-kpi-icon">!</i></div><strong id="wcAlerts">7</strong><small>Sample items for review</small></div>
+        <div class="wc-kpi"><div class="wc-kpi-head">OPEN REQUIREMENTS <i class="wc-kpi-icon">＋</i></div><strong id="wcOpen">12</strong><small>Unfilled assignments</small></div>
+        <div class="wc-kpi"><div class="wc-kpi-head">WORKFORCE UTILISATION <i class="wc-kpi-icon">↗</i></div><strong id="wcUtilText">78%</strong><small>Sample utilisation band</small></div>
+      </div>
+      <div class="wc-main-grid">
+        <div class="wc-card"><div class="wc-card-title"><h4>Deployment coverage by department</h4><span class="wc-pill" id="wcCoverageBadge">Overall view</span></div><p class="wc-card-sub">Required personnel compared with assigned personnel</p>
+          <div class="wc-table-wrap"><table class="wc-table"><thead><tr><th>DEPARTMENT / WORK AREA</th><th>REQUIRED</th><th>ASSIGNED</th><th>FILL RATE</th><th>STATUS</th></tr></thead><tbody id="wcCoverageRows"></tbody></table></div>
+        </div>
+        <div class="wc-card"><h4>Workforce utilisation</h4><p class="wc-card-sub">Illustrative distribution by utilisation band</p>
+          <div class="wc-util"><div class="wc-donut" id="wcDonut"></div><div class="wc-legend"><span><i class="wc-dot" style="background:#218b78"></i> 80% and above · 78%</span><span><i class="wc-dot" style="background:#e7a23b"></i> 60%–79% · 14%</span><span><i class="wc-dot" style="background:#e6edf5"></i> Below 60% · 8%</span></div></div>
+        </div>
+      </div>
+      <div class="wc-bottom-grid">
+        <div class="wc-card"><h4>Deployment coverage by work area</h4><p class="wc-card-sub">Assigned personnel against required staffing</p><div class="wc-bars" id="wcAreaBars"></div></div>
+        <div class="wc-card"><h4>Recent workflow activity</h4><p class="wc-card-sub">Illustrative management activity feed</p><div class="wc-activity" id="wcActivity"></div></div>
+      </div>
+      <div class="wc-roster-foot"><b>Sample data notice:</b> Names, figures, assignments, alerts and activity are fictional demonstration data. This dashboard is not connected to a live workforce database or operational system.</div>
+    </section>
+    <section class="wc-panel" id="wcRoster" role="tabpanel" aria-labelledby="wcTabRoster" hidden>
+      <div class="wc-calendar-head">
+        <div><div class="kicker" style="margin-bottom:4px">MONTHLY WORKFORCE SCHEDULE</div><div class="wc-range">Employee-level roster calendar · Weekly and monthly totals</div></div>
+        <div class="wc-employee"><label for="wcEmployee" class="wc-range">Employee</label><select id="wcEmployee"><option value="emp1">Alex Morgan · Operations</option><option value="emp2">Jamie Taylor · Security</option><option value="emp3">Sam Patel · Administration</option><option value="emp4">Aisha Khan · Operations</option></select><input id="wcRosterMonth" type="month" value="2027-01" aria-label="Roster month"></div>
+        <div class="wc-month-nav"><button type="button" id="wcPrevMonth" aria-label="Previous month">‹</button><span class="wc-month-label" id="wcMonthLabel">January 2027</span><button type="button" id="wcNextMonth" aria-label="Next month">›</button></div>
+      </div>
+      <div class="wc-roster-stats">
+        <div class="wc-roster-stat"><small>SCHEDULED SHIFTS</small><b id="wcScheduled">22</b></div>
+        <div class="wc-roster-stat"><small>REST DAYS</small><b id="wcRestDays">8</b></div>
+        <div class="wc-roster-stat"><small>LEAVE / ABSENCE</small><b id="wcLeaveDays">1</b></div>
+        <div class="wc-roster-stat"><small>MONTHLY HOURS</small><b id="wcHours">264h</b></div>
+      </div>
+      <div class="wc-legend-row"><span><i class="wc-dot" style="background:#6d9fe8"></i> Day shift</span><span><i class="wc-dot" style="background:#8a78d6"></i> Night shift</span><span><i class="wc-dot" style="background:#aab6c4"></i> Rest day</span><span><i class="wc-dot" style="background:#e7a23b"></i> Vacation leave</span><span><i class="wc-dot" style="background:#d97777"></i> Sick leave</span></div>
+      <div class="wc-calendar-wrap"><table class="wc-calendar" aria-label="Monthly employee roster calendar"><thead><tr><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th><th>WEEK TOTAL</th></tr></thead><tbody id="wcCalendarBody"></tbody></table></div>
+      <div class="wc-roster-foot"><b>Roster demonstration:</b> This calendar illustrates employee scheduling, shift codes, leave indicators and weekly totals. It does not represent a published or approved real employee roster.</div>
+    </section>
+  </div>
+</div>
+</div></section>
 
 <section class="tint" id="pos-demo"><div class="container"><div class="kicker">05 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
 <div class="pos-shell"><div class="pos-head"><div><h3>Charles Beyond · POS & Inventory</h3><p>Retail operations demo · Interactive sample environment</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pos-status">DEMO MODE</span><button class="pos-reset" id="posReset" type="button">Reset demo</button></div></div>
@@ -392,6 +510,119 @@ document.getElementById('wdRosterGenerate').addEventListener('click',()=>{if(!do
 document.getElementById('wdRosterValidate').addEventListener('click',()=>{document.getElementById('wdRosterIssues').textContent='0';document.getElementById('wdRosterStatus').textContent='Validated';document.getElementById('wdRosterPublish').disabled=false;document.getElementById('wdRosterMessage').textContent='Validation passed in this demonstration. The sample roster is ready for controlled publishing.';});
 document.getElementById('wdRosterPublish').addEventListener('click',()=>{document.getElementById('wdRosterStatus').textContent='Published';document.getElementById('wdRosterMessage').textContent='Demo roster published. This is a visual simulation and does not publish a real employee roster.';});
 wdRender();
+
+
+// Workforce command centre: interactive, fictional sample dashboard and employee roster calendar.
+const wcDeptData={
+  all:[
+    {name:'Operations',required:96,assigned:90},{name:'Security',required:118,assigned:108},{name:'Administration',required:34,assigned:32}
+  ],
+  operations:[{name:'Operations',required:96,assigned:90}],
+  security:[{name:'Security',required:118,assigned:108}],
+  admin:[{name:'Administration',required:34,assigned:32}]
+};
+function wcRenderOverview(){
+  const dept=document.getElementById('wcDepartment').value,shift=document.getElementById('wcShift').value;
+  const rows=wcDeptData[dept].map(x=>{
+    const factor=shift==='all'?1:(shift==='day'?.52:.48);
+    const req=Math.round(x.required*factor),assigned=Math.min(req,Math.round(x.assigned*factor));
+    return {...x,required:req,assigned,fill:req?assigned/req*100:0};
+  });
+  const req=rows.reduce((a,x)=>a+x.required,0),assigned=rows.reduce((a,x)=>a+x.assigned,0);
+  const fill=req?assigned/req*100:0,open=req-assigned;
+  document.getElementById('wcActive').textContent=dept==='all'?'248':dept==='operations'?'92':dept==='security'?'118':'38';
+  document.getElementById('wcFill').textContent=fill.toFixed(1)+'%';
+  document.getElementById('wcPending').textContent=dept==='all'?'18':dept==='security'?'9':dept==='operations'?'6':'3';
+  document.getElementById('wcAlerts').textContent=dept==='all'?'7':dept==='security'?'4':'2';
+  document.getElementById('wcOpen').textContent=open;
+  document.getElementById('wcUtilText').textContent=(shift==='night'?74:shift==='day'?81:78)+'%';
+  document.getElementById('wcCoverageBadge').textContent=dept==='all'?'All departments':rows[0].name;
+  document.getElementById('wcCoverageRows').innerHTML=rows.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.required}</td><td>${x.assigned}</td><td>${x.fill.toFixed(1)}%</td><td><span class="wc-pill ${x.fill<95?'warn':''}">${x.fill>=98?'On track':x.fill>=90?'At risk':'Underfilled'}</span></td></tr>`).join('');
+  const areas=dept==='security'?[['Access & Control',42,39],['Patrol & Response',30,27],['Guest Protection',46,42]]:dept==='operations'?[['Frontline Operations',40,38],['Guest Services',32,30],['Facilities Support',24,22]]:dept==='admin'?[['HR & Administration',18,17],['Finance Support',9,8],['Planning',7,7]]:[['Operations',96,90],['Security',118,108],['Administration',34,32]];
+  const max=Math.max(...areas.map(x=>x[1]));
+  document.getElementById('wcAreaBars').innerHTML=areas.map(x=>`<div class="wc-bar-row"><span>${x[0]}</span><div class="wc-bar-track"><div class="wc-bar-fill" style="width:${x[2]/x[1]*100}%"></div></div><b>${x[2]}/${x[1]}</b></div>`).join('');
+  document.getElementById('wcActivity').innerHTML=[
+    ['✓','Deployment allocation reviewed','09:42'],
+    ['▦','Monthly roster draft generated','09:18'],
+    ['↗','Leave request routed for approval','08:56'],
+    ['!','Staffing gap flagged for review','08:31']
+  ].map(x=>`<div class="wc-activity-item"><span class="wc-activity-icon">${x[0]}</span><div><b>${x[1]}</b>Sample workflow event</div><time>${x[2]}</time></div>`).join('');
+  const shiftLabel=shift==='all'?'All shifts':shift==='day'?'Day shift':'Night shift';
+  document.getElementById('wcOverviewPeriod').textContent=(document.getElementById('wcDate').value||'Selected date')+' · '+shiftLabel;
+}
+['wcDepartment','wcShift','wcDate'].forEach(id=>document.getElementById(id).addEventListener('change',wcRenderOverview));
+function wcSwitchTab(which){
+  const overview=which==='overview';
+  document.getElementById('wcOverview').hidden=!overview;
+  document.getElementById('wcRoster').hidden=overview;
+  document.getElementById('wcTabOverview').classList.toggle('active',overview);
+  document.getElementById('wcTabRoster').classList.toggle('active',!overview);
+  document.getElementById('wcTabOverview').setAttribute('aria-selected',String(overview));
+  document.getElementById('wcTabRoster').setAttribute('aria-selected',String(!overview));
+}
+document.getElementById('wcTabOverview').addEventListener('click',()=>wcSwitchTab('overview'));
+document.getElementById('wcTabRoster').addEventListener('click',()=>{wcSwitchTab('roster');wcRenderCalendar();});
+document.getElementById('wcPrint').addEventListener('click',()=>window.print());
+
+const wcEmployees={
+ emp1:{name:'Alex Morgan',department:'Operations',base:0},
+ emp2:{name:'Jamie Taylor',department:'Security',base:2},
+ emp3:{name:'Sam Patel',department:'Administration',base:4},
+ emp4:{name:'Aisha Khan',department:'Operations',base:1}
+};
+function wcShiftFor(employee,day){
+  // Stable repeating 6-on / 2-off sample pattern, with one illustrative leave day.
+  if(day===26&&employee==='emp1')return 'VL';
+  if(day===11&&employee==='emp2')return 'SL';
+  const pattern=(day+wcEmployees[employee].base)%8;
+  if(pattern===6||pattern===7)return 'RD';
+  return (day+wcEmployees[employee].base)%2===0?'D':'N';
+}
+function wcRenderCalendar(){
+  const employee=document.getElementById('wcEmployee').value;
+  const monthValue=document.getElementById('wcRosterMonth').value||'2027-01';
+  const [year,month]=monthValue.split('-').map(Number);
+  const first=new Date(year,month-1,1),daysInMonth=new Date(year,month,0).getDate();
+  const offset=(first.getDay()+6)%7;
+  const label=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('wcMonthLabel').textContent=label;
+  const rows=[];let scheduled=0,rest=0,leave=0,hours=0;
+  let cursor=1-offset;
+  while(cursor<=daysInMonth){
+    let cells='<tr>',weekHours=0;
+    for(let col=0;col<7;col++,cursor++){
+      if(cursor<1||cursor>daysInMonth){cells+='<td aria-hidden="true"></td>';continue;}
+      const code=wcShiftFor(employee,cursor);
+      let cls='day',labelText='DAY · 0700–1900',h=12;
+      if(code==='N'){cls='night';labelText='NIGHT · 1900–0700';}
+      if(code==='RD'){cls='rest';labelText='REST DAY';h=0;rest++;}
+      if(code==='VL'){cls='leave';labelText='VACATION LEAVE';h=0;leave++;}
+      if(code==='SL'){cls='sick';labelText='SICK LEAVE';h=0;leave++;}
+      if(code==='D'||code==='N'){scheduled++;hours+=h;weekHours+=h;}
+      cells+=`<td><span class="wc-daynum">${cursor}</span><span class="wc-shift ${cls}">${labelText}</span></td>`;
+    }
+    cells+=`<td class="wc-week-total">${weekHours}h<br><small>scheduled</small></td></tr>`;
+    rows.push(cells);
+  }
+  document.getElementById('wcCalendarBody').innerHTML=rows.join('');
+  document.getElementById('wcScheduled').textContent=scheduled;
+  document.getElementById('wcRestDays').textContent=rest;
+  document.getElementById('wcLeaveDays').textContent=leave;
+  document.getElementById('wcHours').textContent=hours+'h';
+}
+document.getElementById('wcEmployee').addEventListener('change',wcRenderCalendar);
+document.getElementById('wcRosterMonth').addEventListener('change',wcRenderCalendar);
+document.getElementById('wcPrevMonth').addEventListener('click',()=>{
+  const el=document.getElementById('wcRosterMonth'),[y,m]=el.value.split('-').map(Number);
+  const d=new Date(y,m-2,1);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');wcRenderCalendar();
+});
+document.getElementById('wcNextMonth').addEventListener('click',()=>{
+  const el=document.getElementById('wcRosterMonth'),[y,m]=el.value.split('-').map(Number);
+  const d=new Date(y,m,1);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');wcRenderCalendar();
+});
+wcRenderOverview();
+wcRenderCalendar();
+
 
 // POS demo: client-side sample data only; no live payment or database connection.
 const posInitial=[
