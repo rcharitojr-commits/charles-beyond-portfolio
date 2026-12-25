@@ -122,6 +122,38 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
   .intro{font-size:14px;line-height:1.65}
 }
 
+
+/* Flagship Kaizen / DMAIC process-improvement showcase */
+.improvement-showcase{margin-top:26px;padding:25px;background:#10243d;border-radius:20px;color:#fff;box-shadow:0 18px 45px rgba(16,36,61,.12)}
+.improvement-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.improvement-overline{display:block;color:#77d8ca;font-size:10px;font-weight:900;letter-spacing:.16em;margin-bottom:9px}
+.improvement-heading h3{font-size:clamp(20px,2.2vw,27px);line-height:1.2;letter-spacing:-.025em;margin:0 0 8px;color:#fff}
+.improvement-heading p{margin:0;color:#c6d4e5;font-size:13px;line-height:1.6;max-width:700px}
+.improvement-tag{white-space:nowrap;border:1px solid rgba(119,216,202,.35);border-radius:30px;padding:8px 11px;color:#8ce4d6;font-size:9px;font-weight:900;letter-spacing:.08em}
+.improvement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.improvement-card{background:#fff;color:#10243d;border:1px solid #dce5ef;border-radius:15px;padding:19px;min-width:0}
+.improvement-cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.improvement-index{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#eaf1ff;color:#2864d7;font-size:12px;font-weight:900}
+.improvement-type{font-size:9px;font-weight:900;letter-spacing:.1em;color:#2864d7}
+.improvement-card h4{font-size:19px;margin:0 0 7px;color:#10243d}
+.improvement-summary{font-size:12px;line-height:1.6;color:#64748b;min-height:39px;margin:0 0 15px}
+.time-comparison{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:13px;background:#f3f7fc;border:1px solid #e3eaf3;border-radius:11px}
+.time-comparison>div:not(.time-arrow){display:flex;flex-direction:column;gap:3px}
+.time-comparison span{font-size:9px;font-weight:900;letter-spacing:.1em;color:#64748b}
+.time-comparison strong{font-size:clamp(22px,3vw,29px);line-height:1.1;color:#b45309;font-variant-numeric:tabular-nums}
+.time-comparison small{font-size:10px;color:#64748b}
+.time-comparison .after-time strong{color:#13836f}
+.time-arrow{font-size:21px;color:#94a3b8}
+.improvement-outcome{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:11px 12px;border-left:3px solid #168b82;background:#effaf7;border-radius:0 8px 8px 0}
+.improvement-outcome b{font-size:12px;color:#126b60}
+.improvement-outcome span{font-size:10px;line-height:1.5;color:#52716c}
+.improvement-card ul{margin:12px 0 0;padding-left:17px;color:#526276;font-size:11px;line-height:1.8}
+.roster-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:13px;background:#f3f7fc;border:1px solid #e3eaf3;border-radius:11px;min-height:76px}
+.roster-flow span{padding:7px 8px;border:1px solid #d9e4f2;border-radius:7px;background:#fff;color:#2456a5;font-size:9px;font-weight:900;letter-spacing:.035em}
+.roster-flow i{font-style:normal;color:#168b82;font-weight:900;font-size:13px}
+.improvement-footnote{margin:14px 2px 0;color:#c6d4e5;font-size:10px;line-height:1.6}
+@media(max-width:760px){.improvement-showcase{padding:17px;border-radius:15px}.improvement-heading{display:block}.improvement-tag{display:inline-block;margin-top:12px}.improvement-grid{grid-template-columns:1fr}.improvement-summary{min-height:0}.roster-flow{gap:5px}.roster-flow span{font-size:8px;padding:6px}}
+
 </style>
 </head>
 <body>
@@ -225,12 +257,34 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="star"><div class="starlabel"><strong>S</strong> SITUATION</div><p>Manual workforce administration and repetitive preparation tasks created avoidable effort, fragmented information and limited consolidated visibility.</p></div>
 <div class="star"><div class="starlabel"><strong>T</strong> TASK</div><p>Design a centralized solution to streamline workforce records, attendance and leave workflows, approvals and management reporting.</p></div>
 <div class="star"><div class="starlabel"><strong>A</strong> ACTION</div><p>Developed a web-based portal using Google Apps Script, Google Sheets, HTML, CSS and JavaScript, with role-aware access, workflow rules, validation and dashboard reporting.</p></div>
-<div class="star"><div class="starlabel"><strong>R</strong> RESULT</div><p>Established a unified workforce administration workflow with improved visibility, structured records and a reported reduction in a related preparation process.</p></div>
+<div class="star"><div class="starlabel"><strong>R</strong> RESULT</div><p>Delivered two practical workforce improvements: daily manning preparation reduced from more than 45 minutes to approximately 2–3 minutes, and monthly roster plotting streamlined through a one-click roster generator. The roster improvement is presented as a workflow outcome; no time-saving figure is claimed without a measured baseline.</p></div>
 </div>
-<div class="metric"><div class="metricbig">4<span style="font-size:24px">+</span><small>Connected workforce capabilities</small></div><div><b>A unified administration workspace.</b><p>Employee records, attendance, leave workflows and executive reporting are brought together with role-aware access, validation and traceable activity. These are project capabilities, not a quantified time-saving claim.</p></div></div>
+<div class="metric"><div class="metricbig">2<small>Flagship process improvements</small></div><div><b>From repetitive preparation to structured digital workflows.</b><p>Daily deployment preparation and monthly roster plotting are supported by dedicated generators, with validation, controlled publishing and management visibility.</p></div></div>
 </div></div></section>
 <section class="tint" id="methodology"><div class="container"><div class="kicker">07 · Process engineering</div><h2 class="title">DMAIC: the improvement logic behind the build.</h2><p class="intro">Lean Six Sigma DMAIC provides a disciplined way to understand the problem, establish a baseline, investigate causes, implement improvements and sustain control.</p>
 <div class="dmaic"><div class="step"><b>DEFINE</b><p>Clarify the operational problem, users, scope and expected outcomes.</p></div><div class="step"><b>MEASURE</b><p>Establish baseline process time, workload and performance indicators.</p></div><div class="step"><b>ANALYZE</b><p>Identify process gaps, repetitive tasks and improvement opportunities.</p></div><div class="step"><b>IMPROVE</b><p>Design and implement structured workflows and digital automation.</p></div><div class="step"><b>CONTROL</b><p>Use validation, audit history and dashboard monitoring to sustain results.</p></div></div>
+<div class="improvement-showcase" aria-label="Two workforce process improvement outcomes">
+<div class="improvement-heading"><div><span class="improvement-overline">KAIZEN-ALIGNED IMPROVEMENT OUTCOMES</span><h3>Two workflows. Less manual effort. Better operational visibility.</h3><p>Digital tools were designed around actual workforce requirements—not technology for its own sake.</p></div><span class="improvement-tag">PROCESS IMPROVEMENT</span></div>
+<div class="improvement-grid">
+<article class="improvement-card">
+<div class="improvement-cardtop"><span class="improvement-index">01</span><span class="improvement-type">DAILY DEPLOYMENT</span></div>
+<h4>Daily Manning Generator</h4>
+<p class="improvement-summary">Simplified daily post assignment and manning preparation through a structured digital workflow.</p>
+<div class="time-comparison"><div><span>BEFORE</span><strong>45+ min</strong><small>Manual preparation</small></div><div class="time-arrow" aria-hidden="true">→</div><div class="after-time"><span>AFTER</span><strong>2–3 min</strong><small>Digital preparation</small></div></div>
+<div class="improvement-outcome"><b>More than 93% less preparation time</b><span>Based on the reported before-and-after preparation times.</span></div>
+<ul><li>Assign personnel to operational posts</li><li>Tag leave and absence status</li><li>Generate a printable manning guide</li><li>Connect manual TETRA assignments with radio monitoring</li></ul>
+</article>
+<article class="improvement-card">
+<div class="improvement-cardtop"><span class="improvement-index">02</span><span class="improvement-type">MONTHLY PLANNING</span></div>
+<h4>Monthly Roster Generator</h4>
+<p class="improvement-summary">Streamlined monthly security roster plotting through a one-click generation workflow.</p>
+<div class="roster-flow" aria-label="Monthly roster workflow"><span>SELECT MONTH</span><i>→</i><span>GENERATE DRAFT</span><i>→</i><span>VALIDATE</span><i>→</i><span>PUBLISH</span></div>
+<div class="improvement-outcome"><b>One-click roster generation</b><span>Reduces repetitive manual roster plotting and supports a more consistent monthly workflow.</span></div>
+<ul><li>Generate a monthly roster draft</li><li>Apply defined shift patterns and roster rules</li><li>Validate records before publication</li><li>Support controlled publishing and employee visibility</li></ul>
+</article>
+</div>
+<p class="improvement-footnote">The daily manning time reduction is a reported operational result. The monthly roster generator is presented as a workflow improvement; a quantified time-saving claim will be added only after its manual and automated processing times are measured.</p>
+</div>
 <div class="cards" style="margin-top:22px"><div class="card"><div class="ico">D</div><h3>DFSS · Design for Six Sigma</h3><p>Design the solution around user needs, operational requirements, clear workflows and built-in controls from the outset.</p></div><div class="card"><div class="ico">K</div><h3>Kaizen-aligned mindset</h3><p>Look for practical, incremental improvements: reduce unnecessary steps, simplify work, standardize repeatable tasks and use feedback to refine the process over time.</p></div><div class="card"><div class="ico">↻</div><h3>Continuous improvement</h3><p>Review how the solution is used, identify friction points and make measured refinements while preserving accountability and process control.</p></div></div>
 <p class="methodnote">DMAIC and DFSS are the stated process-improvement methodologies. Kaizen is included as a continuous-improvement mindset and set of principles—not as a claimed certification or a formally completed Kaizen event. Quantified results should only be attributed to the specific process where they were measured.</p></div></section>
 <section><div class="container"><div class="kicker">08 · Technology and design</div><h2 class="title">Using existing tools with purposeful engineering.</h2><p class="intro">The value lies not only in the technology stack, but in how the tools are combined with process knowledge, workflow design and operational requirements.</p>
