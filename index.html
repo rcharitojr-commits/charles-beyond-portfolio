@@ -229,16 +229,59 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 @media(max-width:760px){.wc-main-grid,.wc-bottom-grid{grid-template-columns:1fr}.wc-kpis{grid-template-columns:repeat(2,1fr)}.wc-roster-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.wc-content{padding:11px}.wc-top{padding:15px}.wc-kpi strong{font-size:21px}.wc-tabs{padding-left:8px}.wc-tab{padding:9px 8px;font-size:9px}}
 
+
+/* Centralized portfolio navigation: Overview is the only default visible page. */
+.header-context{margin-left:auto;margin-right:18px;color:#b9cce0;font-size:10px;font-weight:850;letter-spacing:.13em;display:flex;align-items:center;gap:8px}
+.header-context-dot{width:7px;height:7px;border-radius:50%;background:#54d6bd;box-shadow:0 0 0 4px #54d6bd20}
+.menu{display:block;cursor:pointer;font-size:18px;min-width:40px}
+.sidebar{position:fixed;z-index:19;left:0;top:74px;bottom:0;width:252px;background:#fff;border-right:1px solid var(--line);box-shadow:8px 0 25px #10243d0a;padding:20px 13px 14px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;transition:transform .22s ease}
+.sidebar-label{padding:12px 11px 5px;color:#91a0b2;font-size:9px;font-weight:900;letter-spacing:.15em}
+.side-link{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:10px 11px;color:#43536a;cursor:pointer;transition:.16s}
+.side-link:hover{background:#f3f7fc;color:#174b91}
+.side-link.active{background:#edf4ff;border-color:#d8e6fb;color:#174b91;box-shadow:inset 3px 0 #2864d7}
+.side-icon{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#f0f4fa;color:#2864d7;display:grid;place-items:center;font-size:17px;font-weight:800}
+.side-link.active .side-icon{background:#dceaff}
+.side-link b{display:block;font-size:11px;font-weight:850}
+.side-link small{display:block;color:#8492a5;font-size:9px;margin-top:2px}
+.sidebar-footer{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 4px;color:#173653}
+.sidebar-footer b{display:block;font-size:9px;letter-spacing:.12em}
+.sidebar-footer span{display:block;font-size:9px;color:#8794a5;margin-top:3px}
+main,footer{margin-left:252px;transition:margin-left .22s ease}
+body.sidebar-collapsed .sidebar{transform:translateX(-100%)}
+body.sidebar-collapsed main,body.sidebar-collapsed footer{margin-left:0}
+.sidebar-backdrop{display:none}
+[data-view][hidden]{display:none!important}
+@media(max-width:760px){
+ .header-context{display:none}.nav{height:65px}.sidebar{top:65px;width:min(290px,84vw);transform:translateX(-105%);box-shadow:18px 0 40px #10243d30}.sidebar.mobile-open{transform:translateX(0)}
+ main,footer{margin-left:0!important}.sidebar-backdrop.show{display:block;position:fixed;inset:65px 0 0;background:#081a3270;z-index:18}
+ body.sidebar-collapsed .sidebar{transform:translateX(-105%)}
+}
+@media(min-width:761px){body.sidebar-collapsed .sidebar{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
 <header><div class="container nav">
-<a class="brand" href="#home"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
-<nav class="links" id="links"><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#workforce-deployment-demo">Workforce Dashboard</a><a href="#pos-demo">POS Demo</a><a href="#retail-dashboard">Retail Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact">Discuss a project ↗</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="#home" data-view-target="overview"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
+<div class="header-context"><span class="header-context-dot"></span> DIGITAL SOLUTIONS PORTFOLIO</div>
+<button class="menu" id="menu" aria-label="Toggle sidebar navigation" aria-expanded="true" aria-controls="sidebar">☰</button>
 </div></header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-label">WORKSPACE</div>
+  <button class="side-link active" type="button" data-view-target="overview"><span class="side-icon">⌂</span><span><b>Overview</b><small>Home &amp; architecture</small></span></button>
+  <div class="sidebar-label">SOLUTIONS</div>
+  <button class="side-link" type="button" data-view-target="workforce"><span class="side-icon">▦</span><span><b>Workforce Management</b><small>Administration &amp; insights</small></span></button>
+  <button class="side-link" type="button" data-view-target="deployment"><span class="side-icon">▤</span><span><b>Roster &amp; Deployment</b><small>Planning &amp; allocation</small></span></button>
+  <button class="side-link" type="button" data-view-target="pos"><span class="side-icon">▣</span><span><b>POS &amp; Inventory</b><small>Sales &amp; stock workflow</small></span></button>
+  <button class="side-link" type="button" data-view-target="retail"><span class="side-icon">▥</span><span><b>Retail Analytics</b><small>Performance overview</small></span></button>
+  <div class="sidebar-label">INSIGHTS &amp; COMPANY</div>
+  <button class="side-link" type="button" data-view-target="case-studies"><span class="side-icon">◎</span><span><b>Case Studies &amp; DMAIC</b><small>Improvement story</small></span></button>
+  <button class="side-link" type="button" data-view-target="about"><span class="side-icon">◉</span><span><b>About</b><small>Project creator</small></span></button>
+  <button class="side-link" type="button" data-view-target="contact"><span class="side-icon">✉</span><span><b>Contact</b><small>Start a conversation</small></span></button>
+  <div class="sidebar-footer"><b>CHARLES BEYOND</b><span>Independent project portfolio</span></div>
+</aside>
 <main id="home">
-<section class="hero"><div class="container hero-grid">
+<section class="hero" data-view="overview"><div class="container hero-grid">
 <div><div class="eyebrow">Workforce technology · Process improvement</div><h1>Better workforce operations start with better-designed processes.</h1>
 <p>Introducing the <b>Charles Beyond Workforce Management System</b> — a process-led digital solution bringing employee administration, attendance, leave workflows and executive reporting into one structured workspace.</p>
 <div class="actions"><a class="btn light" href="#solution">Explore the solution ↓</a><a class="btn outline" href="#case-study">View project case study</a></div>
@@ -249,18 +292,18 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="arow"><div class="node"><b>DATA LAYER</b>Records</div><div class="node"><b>WORKFLOWS</b>Transactions</div><div class="node"><b>INSIGHTS</b>Executive view</div></div>
 <div class="archfoot"><span>GOOGLE APPS SCRIPT</span><span>GOOGLE SHEETS</span><span>HTML · CSS · JS</span></div></div>
 </div></section>
-<div class="trust"><div class="container trustgrid"><div class="trustitem"><b>Process-led design</b><span>Operational requirements first</span></div><div class="trustitem"><b>Role-aware workflows</b><span>Structured access and approvals</span></div><div class="trustitem"><b>Measurable improvement</b><span>Time and workflow efficiency</span></div><div class="trustitem"><b>Executive visibility</b><span>Dashboards and audit history</span></div></div></div>
-<section id="solution"><div class="container"><div class="kicker">01 · The solution</div><h2 class="title">One connected view of workforce administration.</h2><p class="intro">The project demonstrates how accessible technologies can be configured into a structured application with defined roles, business rules, transaction records and management reporting.</p>
+<div class="trust" data-view="overview"><div class="container trustgrid"><div class="trustitem"><b>Process-led design</b><span>Operational requirements first</span></div><div class="trustitem"><b>Role-aware workflows</b><span>Structured access and approvals</span></div><div class="trustitem"><b>Measurable improvement</b><span>Time and workflow efficiency</span></div><div class="trustitem"><b>Executive visibility</b><span>Dashboards and audit history</span></div></div></div>
+<section id="solution" data-view="workforce"><div class="container"><div class="kicker">01 · The solution</div><h2 class="title">One connected view of workforce administration.</h2><p class="intro">The project demonstrates how accessible technologies can be configured into a structured application with defined roles, business rules, transaction records and management reporting.</p>
 <div class="cards"><article class="card"><div class="ico">01</div><h3>Centralized administration</h3><p>Organizes employee profiles, departments, employment details and account access in one administrative workspace.</p></article><article class="card"><div class="ico">02</div><h3>Controlled workflows</h3><p>Connects employee requests, supervisor actions and HR or operations decisions through role-aware processes.</p></article><article class="card"><div class="ico">03</div><h3>Management visibility</h3><p>Turns operational records into dashboard indicators, attendance distribution, leave status and department-level views.</p></article></div></div></section>
 
-<section class="architecture-showcase" id="architecture"><div class="container">
+<section class="architecture-showcase" id="architecture" data-view="overview"><div class="container">
 <div class="kicker">SOLUTION ARCHITECTURE · END-TO-END VIEW</div>
 <h2 class="title">From operational roles to management insight.</h2>
 <p class="intro">See how users, workflows, business rules, records and reporting fit together in one process-led digital platform.</p>
 <div class="architecture-frame"><img src="architecture%20(1).webp" alt="Charles Beyond Workforce Management System Solution Architecture" loading="lazy" /></div>
 <p class="architecture-note">Conceptual architecture for portfolio demonstration. Specific modules, integrations and controls depend on the final implementation and configured environment.</p>
 </div></section>
-<section class="tint" id="modules"><div class="container"><div class="kicker">02 · Platform capabilities</div><h2 class="title">Designed around practical workforce needs.</h2><p class="intro">A modular structure helps users work within clear responsibilities while giving management a consolidated view of activity.</p>
+<section class="tint" id="modules" data-view="workforce"><div class="container"><div class="kicker">02 · Platform capabilities</div><h2 class="title">Designed around practical workforce needs.</h2><p class="intro">A modular structure helps users work within clear responsibilities while giving management a consolidated view of activity.</p>
 <div class="modules">
 <div class="module"><div class="num">01</div><div><b>Employee directory</b><span>Employee profiles, departments, employment details and status.</span></div></div>
 <div class="module"><div class="num">02</div><div><b>Attendance management</b><span>Attendance encoding, time records, status tagging and summaries.</span></div></div>
@@ -272,7 +315,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="module"><div class="num">08</div><div><b>Data validation and controls</b><span>Required-field checks, duplicate prevention and workflow safeguards.</span></div></div>
 </div></div></section>
 
-<section class="tint" id="dashboard-preview"><div class="container"><div class="kicker">03 · Interactive output preview</div><h2 class="title">See the management view—not just the features.</h2><p class="intro">Explore a sample workforce dashboard showing how employee administration data can become practical management indicators, department summaries and decision-support visuals.</p>
+<section class="tint" id="dashboard-preview" data-view="workforce"><div class="container"><div class="kicker">03 · Interactive output preview</div><h2 class="title">See the management view—not just the features.</h2><p class="intro">Explore a sample workforce dashboard showing how employee administration data can become practical management indicators, department summaries and decision-support visuals.</p>
 <div class="demo-dashboard"><div class="demo-top"><div><h3>Workforce Management · Executive Overview</h3><p>Sample management dashboard · Demonstration environment</p></div><div class="demo-filters"><select id="demoDepartment" aria-label="Select department"><option value="all">All departments</option><option value="operations">Operations</option><option value="security">Security</option><option value="admin">Administration</option></select><select id="demoPeriod" aria-label="Select reporting period"><option value="month">This month</option><option value="week">This week</option></select></div></div>
 <div class="demo-body"><div class="demo-disclaimer"><b>Illustrative data only.</b> Figures are fictional sample values created to demonstrate dashboard outputs. They are not live employee records or actual employer data.</div>
 <div class="demo-kpis"><div class="demo-kpi"><span>WORKFORCE HEADCOUNT</span><strong id="demoHeadcount">248</strong><small>Active employee records</small></div><div class="demo-kpi"><span>ATTENDANCE RATE</span><strong id="demoAttendance">96.4%</strong><small>For selected reporting period</small></div><div class="demo-kpi"><span>LEAVE REQUESTS</span><strong id="demoLeave">32</strong><small>Submitted in selected period</small></div><div class="demo-kpi"><span>PENDING APPROVALS</span><strong id="demoPending">8</strong><small>Awaiting management action</small></div></div>
@@ -283,7 +326,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 
 
 
-<section class="tint" id="workforce-deployment-demo"><div class="container">
+<section class="tint" id="workforce-deployment-demo" data-view="deployment"><div class="container">
 <div class="kicker">04 · Workforce deployment and planning</div>
 <h2 class="title">Explore the workforce command centre, daily deployment and monthly roster calendar.</h2>
 <p class="intro">Explore an interactive management dashboard and employee-level monthly roster calendar, alongside the guided deployment and roster-generation workflow. The terminology is industry-neutral; the original implementation was developed around a security operations use case.</p>
@@ -375,7 +418,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div>
 </div></section>
 
-<section class="tint" id="pos-demo"><div class="container"><div class="kicker">05 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
+<section class="tint" id="pos-demo" data-view="pos"><div class="container"><div class="kicker">05 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
 <div class="pos-shell"><div class="pos-head"><div><h3>Charles Beyond · POS & Inventory</h3><p>Retail operations demo · Interactive sample environment</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pos-status">DEMO MODE</span><button class="pos-reset" id="posReset" type="button">Reset demo</button></div></div>
 <div class="pos-body"><div class="pos-warning"><b>Demonstration only.</b> Sample products, prices and transactions are fictional. This browser-based prototype does not process real payments, connect to a cash drawer or save transactions to a live database.</div>
 <div class="pos-kpis"><div class="pos-kpi"><span>DEMO SALES TODAY</span><strong id="posSales">₱12,450</strong></div><div class="pos-kpi"><span>TRANSACTIONS</span><strong id="posTransactions">38</strong></div><div class="pos-kpi"><span>PRODUCTS</span><strong id="posProductCount">6</strong></div><div class="pos-kpi"><span>LOW STOCK ITEMS</span><strong id="posLowStock">2</strong></div></div>
@@ -386,7 +429,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div></section>
 
 
-<section id="retail-dashboard"><div class="container">
+<section id="retail-dashboard" data-view="retail"><div class="container">
 <div class="kicker">06 · Retail management intelligence</div>
 <h2 class="title">Turn daily transactions into management visibility.</h2>
 <p class="intro">A companion dashboard for the POS and inventory concept, showing how sales activity can be translated into revenue, transaction, product and stock indicators.</p>
@@ -419,7 +462,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div>
 </div></section>
 
-<section id="case-study"><div class="container"><div class="kicker">06 · Project case study</div><h2 class="title">The project, presented through STAR.</h2><p class="intro">A concise view of the operational challenge, development objective, solution delivered and reported outcome.</p>
+<section id="case-study" data-view="case-studies"><div class="container"><div class="kicker">06 · Project case study</div><h2 class="title">The project, presented through STAR.</h2><p class="intro">A concise view of the operational challenge, development objective, solution delivered and reported outcome.</p>
 <div class="case"><div class="casehead"><div><h3>Charles Beyond Workforce Management System</h3><small>STAR case study · Workforce administration</small></div><span class="pill">PROJECT SHOWCASE</span></div>
 <div class="stargrid">
 <div class="star"><div class="starlabel"><strong>S</strong> SITUATION</div><p>Manual workforce administration and repetitive preparation tasks created avoidable effort, fragmented information and limited consolidated visibility.</p></div>
@@ -429,7 +472,7 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div>
 <div class="metric"><div class="metricbig">2<small>Flagship process improvements</small></div><div><b>From repetitive preparation to structured digital workflows.</b><p>Daily deployment preparation and monthly roster plotting are supported by dedicated generators, with validation, controlled publishing and management visibility.</p></div></div>
 </div></div></section>
-<section class="tint" id="methodology"><div class="container"><div class="kicker">07 · Process engineering</div><h2 class="title">DMAIC: the improvement logic behind the build.</h2><p class="intro">Lean Six Sigma DMAIC provides a disciplined way to understand the problem, establish a baseline, investigate causes, implement improvements and sustain control.</p>
+<section class="tint" id="methodology" data-view="case-studies"><div class="container"><div class="kicker">07 · Process engineering</div><h2 class="title">DMAIC: the improvement logic behind the build.</h2><p class="intro">Lean Six Sigma DMAIC provides a disciplined way to understand the problem, establish a baseline, investigate causes, implement improvements and sustain control.</p>
 <div class="dmaic"><div class="step"><b>DEFINE</b><p>Clarify the operational problem, users, scope and expected outcomes.</p></div><div class="step"><b>MEASURE</b><p>Establish baseline process time, workload and performance indicators.</p></div><div class="step"><b>ANALYZE</b><p>Identify process gaps, repetitive tasks and improvement opportunities.</p></div><div class="step"><b>IMPROVE</b><p>Design and implement structured workflows and digital automation.</p></div><div class="step"><b>CONTROL</b><p>Use validation, audit history and dashboard monitoring to sustain results.</p></div></div>
 <div class="improvement-showcase" aria-label="Two workforce process improvement outcomes">
 <div class="improvement-heading"><div><span class="improvement-overline">KAIZEN-ALIGNED IMPROVEMENT OUTCOMES</span><h3>Two workflows. Less manual effort. Better operational visibility.</h3><p>Digital tools were designed around actual workforce requirements—not technology for its own sake.</p></div><span class="improvement-tag">PROCESS IMPROVEMENT</span></div>
@@ -455,18 +498,44 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 </div>
 <div class="cards" style="margin-top:22px"><div class="card"><div class="ico">D</div><h3>DFSS · Design for Six Sigma</h3><p>Design the solution around user needs, operational requirements, clear workflows and built-in controls from the outset.</p></div><div class="card"><div class="ico">K</div><h3>Kaizen-aligned mindset</h3><p>Look for practical, incremental improvements: reduce unnecessary steps, simplify work, standardize repeatable tasks and use feedback to refine the process over time.</p></div><div class="card"><div class="ico">↻</div><h3>Continuous improvement</h3><p>Review how the solution is used, identify friction points and make measured refinements while preserving accountability and process control.</p></div></div>
 <p class="methodnote">DMAIC and DFSS are the stated process-improvement methodologies. Kaizen is included as a continuous-improvement mindset and set of principles—not as a claimed certification or a formally completed Kaizen event. Quantified results should only be attributed to the specific process where they were measured.</p></div></section>
-<section><div class="container"><div class="kicker">08 · Technology and design</div><h2 class="title">Using existing tools with purposeful engineering.</h2><p class="intro">The value lies not only in the technology stack, but in how the tools are combined with process knowledge, workflow design and operational requirements.</p>
+<section data-view="case-studies"><div class="container"><div class="kicker">08 · Technology and design</div><h2 class="title">Using existing tools with purposeful engineering.</h2><p class="intro">The value lies not only in the technology stack, but in how the tools are combined with process knowledge, workflow design and operational requirements.</p>
 <div class="tech"><div class="techbox"><small>APPLICATION</small><b>Web interface</b><p>HTML, CSS and JavaScript for responsive screens and user interaction.</p></div><div class="techbox"><small>APPLICATION LOGIC</small><b>Google Apps Script</b><p>Server-side functions, validation, business rules and workflow automation.</p></div><div class="techbox"><small>DATA</small><b>Google Sheets</b><p>Structured employee, attendance, leave and audit information.</p></div><div class="techbox"><small>INSIGHT</small><b>Executive reporting</b><p>Dashboard indicators and summaries to support management decisions.</p></div></div></div></section>
-<section class="tint" id="about"><div class="container aboutgrid"><div class="profile"><div class="eyebrow">Professional profile</div><h3>Charito A. Riyos Jr.</h3><p><strong style="color:#fff">Assistant Operations Manager · Security Operations</strong></p><p>Operations professional and digital solution builder focused on turning real workforce and operational challenges into structured, practical systems.</p><div class="chips"><span>Operations leadership</span><span>Workforce systems</span><span>DMAIC</span><span>DFSS</span><span>Workflow automation</span><span>Project management</span></div></div>
+<section class="tint" id="about" data-view="about"><div class="container aboutgrid"><div class="profile"><div class="eyebrow">Professional profile</div><h3>Charito A. Riyos Jr.</h3><p><strong style="color:#fff">Assistant Operations Manager · Security Operations</strong></p><p>Operations professional and digital solution builder focused on turning real workforce and operational challenges into structured, practical systems.</p><div class="chips"><span>Operations leadership</span><span>Workforce systems</span><span>DMAIC</span><span>DFSS</span><span>Workflow automation</span><span>Project management</span></div></div>
 <div class="aboutcopy"><div class="kicker">About the project creator</div><h2 class="title">I understand the operation before I design the solution.</h2><p>I bring hands-on experience across frontline security operations, team supervision and assistant operations management. That progression has given me a practical view of how workforce deployment, attendance, leave administration, accountability and management reporting affect day-to-day operations.</p><p>Alongside my operational responsibilities, I apply process improvement and digital skills to design tools that solve defined problems. My approach combines Lean Six Sigma thinking—including DMAIC and DFSS—with project management principles and technologies such as Google Apps Script, Google Sheets, HTML, CSS and JavaScript.</p><p>Charles Beyond is my independent professional portfolio and digital solutions identity. The Charles Beyond Workforce Management System is presented as a project showcase of how operational knowledge, process design and existing technologies can be combined into a unified workforce administration solution.</p><div class="notice">Professional background: security operations and workforce administration · Process improvement: Lean Six Sigma Green Belt / DFSS · Further study: Postgraduate Diploma in Security and Resilience Management. This is an independent portfolio; it does not imply endorsement or affiliation by any employer.</div></div></div></section>
-<section class="contact" id="contact"><div class="container contactgrid"><div><div class="kicker" style="color:#a8c8ff">09 · Let's connect</div><h2 class="title">Have a workforce process worth improving?</h2><p class="intro">Open to professional conversations, portfolio discussions and opportunities to explore practical workflow automation and workforce administration solutions.</p><span class="pill">Career opportunities · Project discussions · Process improvement</span></div>
+<section class="contact" id="contact" data-view="contact"><div class="container contactgrid"><div><div class="kicker" style="color:#a8c8ff">09 · Let's connect</div><h2 class="title">Have a workforce process worth improving?</h2><p class="intro">Open to professional conversations, portfolio discussions and opportunities to explore practical workflow automation and workforce administration solutions.</p><span class="pill">Career opportunities · Project discussions · Process improvement</span></div>
 <form class="formbox" id="contactForm"><label for="name">Your name</label><input id="name" name="name" placeholder="Name" required><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@company.com" required><label for="message">How can we connect?</label><textarea id="message" name="message" placeholder="I'd like to discuss..." required></textarea><button class="btn" type="submit">Prepare email enquiry ↗</button><div class="notice">Before publishing, replace the placeholder contact email in the website code with your preferred public email address.</div></form></div></section>
 </main>
 <footer><div class="container foot"><span>© <span id="year"></span> Charles Beyond · Independent project showcase</span><span>Process knowledge · Practical technology · Measurable improvement</span></div></footer>
 <script>
-const menu=document.getElementById('menu'),links=document.getElementById('links');
-menu.addEventListener('click',()=>{let open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+const menu=document.getElementById('menu');
+const sidebar=document.getElementById('sidebar');
+const sidebarBackdrop=document.getElementById('sidebarBackdrop');
+const viewTargets=[...document.querySelectorAll('[data-view-target]')];
+const viewSections=[...document.querySelectorAll('[data-view]')];
+function showPortfolioView(view,updateHash=true){
+  const allowed=['overview','workforce','deployment','pos','retail','case-studies','about','contact'];
+  if(!allowed.includes(view))view='overview';
+  viewSections.forEach(section=>{section.hidden=section.dataset.view!==view;});
+  viewTargets.forEach(button=>button.classList.toggle('active',button.dataset.viewTarget===view));
+  document.body.classList.remove('sidebar-collapsed');
+  sidebar.classList.remove('mobile-open');sidebarBackdrop.classList.remove('show');
+  menu.setAttribute('aria-expanded','true');
+  if(updateHash){const hash=view==='overview'?'#home':'#'+view;history.replaceState(null,'',hash);}
+  window.scrollTo({top:0,behavior:'auto'});
+}
+menu.addEventListener('click',()=>{
+  if(window.matchMedia('(max-width: 760px)').matches){
+    const open=sidebar.classList.toggle('mobile-open');sidebarBackdrop.classList.toggle('show',open);menu.setAttribute('aria-expanded',String(open));
+  }else{
+    document.body.classList.toggle('sidebar-collapsed');menu.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')));
+  }
+});
+sidebarBackdrop.addEventListener('click',()=>{sidebar.classList.remove('mobile-open');sidebarBackdrop.classList.remove('show');menu.setAttribute('aria-expanded','false');});
+viewTargets.forEach(button=>button.addEventListener('click',()=>showPortfolioView(button.dataset.viewTarget)));
+window.addEventListener('hashchange',()=>{const key=location.hash.replace('#','');const map={home:'overview',solution:'workforce',modules:'workforce','dashboard-preview':'workforce','workforce-deployment-demo':'deployment','pos-demo':'pos','retail-dashboard':'retail','case-study':'case-studies',methodology:'case-studies',about:'about',contact:'contact',architecture:'overview'};showPortfolioView(map[key]||key||'overview',false);});
+const initialKey=location.hash.replace('#','');
+const initialMap={home:'overview',architecture:'overview',solution:'workforce',modules:'workforce','dashboard-preview':'workforce','workforce-deployment-demo':'deployment','pos-demo':'pos','retail-dashboard':'retail','case-study':'case-studies',methodology:'case-studies',about:'about',contact:'contact'};
+showPortfolioView(initialMap[initialKey]||initialKey||'overview',false);
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const demoSets={
