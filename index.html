@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243d">
-<meta name="description" content="Charles Beyond — digital solutions and process innovation, featuring the Charles Beyond Workforce Management System.">
+<meta name="description" content="Charles Beyond — digital solutions and process innovation, featuring workforce management and POS & inventory automation project showcases.">
 <title>Charles Beyond | Digital Solutions & Process Innovation</title>
 <style>
 :root{--navy:#10243d;--navy2:#173653;--blue:#2864d7;--pale:#eaf1ff;--ink:#182536;--muted:#64748b;--line:#dce4ee;--bg:#f4f7fb;--white:#fff;--teal:#168b82;--shadow:0 16px 42px #10243d17;--r:18px;--max:1160px}
@@ -36,12 +36,20 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 @media(max-width:800px){.demo-kpis{grid-template-columns:1fr 1fr}.demo-charts{grid-template-columns:1fr}}
 @media(max-width:480px){.demo-body{padding:13px}.demo-kpi strong{font-size:22px}.barrow{grid-template-columns:76px 1fr 25px}.donut-wrap{gap:12px}}
 
+
+/* POS and inventory interactive showcase */
+.pos-shell{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.pos-head{background:var(--navy);color:#fff;padding:20px 23px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.pos-head h3{margin:0;font-size:17px}.pos-head p{margin:3px 0 0;color:#bfd0e2;font-size:11px}.pos-status{font-size:10px;background:#e7f8f3;color:#087568;padding:6px 10px;border-radius:30px;font-weight:900}
+.pos-body{padding:20px}.pos-warning{font-size:10px;color:#64748b;background:#f8fafd;border:1px dashed #cbd5e1;padding:9px 11px;border-radius:8px;margin-bottom:15px}.pos-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.pos-kpi{border:1px solid var(--line);background:#fbfdff;border-radius:11px;padding:12px}.pos-kpi span{display:block;color:var(--muted);font-size:9px;font-weight:800}.pos-kpi strong{display:block;color:var(--navy);font-size:22px;margin-top:4px}.pos-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.pos-panel{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.pos-panel h4{margin:0 0 11px;color:var(--navy);font-size:13px}.pos-tools{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}.pos-tools input,.pos-tools select{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:11px;background:#fff;color:var(--ink)}.pos-products{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.pos-product{border:1px solid var(--line);border-radius:10px;padding:11px;text-align:left;background:#fff;cursor:pointer;transition:.15s}.pos-product:hover{border-color:var(--blue);background:#f7faff}.pos-product:disabled{opacity:.45;cursor:not-allowed}.pos-product b{display:block;font-size:11px;color:var(--navy)}.pos-product span{display:block;font-size:9px;color:var(--muted);margin-top:3px}.pos-product strong{display:block;color:var(--blue);font-size:13px;margin-top:8px}.pos-product small{font-size:9px;color:#64748b}.cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid #edf1f6;padding:9px 0;font-size:10px}.cart-row b{display:block;color:var(--navy)}.cart-row small{color:var(--muted)}.qty-controls{display:flex;align-items:center;gap:6px}.qty-controls button{width:23px;height:23px;border:1px solid var(--line);background:#f8fafc;border-radius:6px;cursor:pointer}.cart-total{display:flex;justify-content:space-between;padding:13px 0;font-weight:900;color:var(--navy)}.pos-checkout{width:100%;border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px;font-size:11px;font-weight:900;cursor:pointer}.pos-checkout:disabled{opacity:.45;cursor:not-allowed}.pos-lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.stock-table{width:100%;border-collapse:collapse;font-size:10px}.stock-table th,.stock-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #edf1f6}.stock-table th{color:var(--muted);font-size:9px}.stock-low{color:#b45309;font-weight:900}.pos-message{font-size:10px;color:#087568;min-height:16px;margin-top:8px}.pos-reset{border:1px solid #ffffff66;color:#fff;background:transparent;border-radius:8px;padding:7px 10px;font-size:10px;cursor:pointer}
+@media(max-width:800px){.pos-kpis{grid-template-columns:1fr 1fr}.pos-layout,.pos-lower{grid-template-columns:1fr}}
+@media(max-width:480px){.pos-body{padding:12px}.pos-products{grid-template-columns:1fr 1fr}.pos-kpi strong{font-size:19px}}
+
 </style>
 </head>
 <body>
 <header><div class="container nav">
 <a class="brand" href="#home"><span class="mark">CB</span><span>CHARLES BEYOND<small>DIGITAL SOLUTIONS &amp; PROCESS INNOVATION</small></span></a>
-<nav class="links" id="links"><a href="#solution">Solution</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="links" id="links"><a href="#solution">Solution</a><a href="#modules">Capabilities</a><a href="#dashboard-preview">Dashboard</a><a href="#pos-demo">POS Demo</a><a href="#case-study">Case Study</a><a href="#methodology">Methodology</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Discuss a project ↗</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
 <main id="home">
@@ -80,6 +88,17 @@ footer{background:#0b1b2e;color:#a9bbcf;padding:22px 0;font-size:10px}.foot{disp
 <div class="demo-foot"><span>Designed to demonstrate executive visibility and workforce reporting.</span><span>Filters change the illustrative dashboard values.</span></div></div></div>
 </div></section>
 
+
+<section class="tint" id="pos-demo"><div class="container"><div class="kicker">04 · Digital business solutions</div><h2 class="title">From manual sales logs to connected POS and inventory.</h2><p class="intro">A hands-on concept demo of a retail workflow: select products, build a cart, complete a sample sale and see stock levels update automatically. Designed as a reusable starting point for small retailers and specialty stores.</p>
+<div class="pos-shell"><div class="pos-head"><div><h3>Charles Beyond · POS & Inventory</h3><p>Retail operations demo · Interactive sample environment</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pos-status">DEMO MODE</span><button class="pos-reset" id="posReset" type="button">Reset demo</button></div></div>
+<div class="pos-body"><div class="pos-warning"><b>Demonstration only.</b> Sample products, prices and transactions are fictional. This browser-based prototype does not process real payments, connect to a cash drawer or save transactions to a live database.</div>
+<div class="pos-kpis"><div class="pos-kpi"><span>DEMO SALES TODAY</span><strong id="posSales">₱12,450</strong></div><div class="pos-kpi"><span>TRANSACTIONS</span><strong id="posTransactions">38</strong></div><div class="pos-kpi"><span>PRODUCTS</span><strong id="posProductCount">6</strong></div><div class="pos-kpi"><span>LOW STOCK ITEMS</span><strong id="posLowStock">2</strong></div></div>
+<div class="pos-layout"><div class="pos-panel"><h4>Product catalog · Select to add to cart</h4><div class="pos-tools"><input id="posSearch" type="search" placeholder="Search product or SKU..." aria-label="Search products"><select id="posCategory" aria-label="Filter product category"><option value="all">All categories</option><option value="Grocery">Grocery</option><option value="Beverage">Beverage</option><option value="Personal Care">Personal Care</option></select></div><div class="pos-products" id="posProducts"></div></div>
+<div class="pos-panel"><h4>Current sale · Checkout</h4><div id="posCart"><p style="font-size:10px;color:#64748b">Your cart is empty. Select a product to begin.</p></div><div class="cart-total"><span>Total</span><span id="posTotal">₱0.00</span></div><button class="pos-checkout" id="posCheckout" type="button" disabled>Complete demo sale</button><div class="pos-message" id="posMessage" aria-live="polite"></div></div></div>
+<div class="pos-lower"><div class="pos-panel"><h4>Inventory status</h4><table class="stock-table"><thead><tr><th>PRODUCT</th><th>SKU</th><th>ON HAND</th><th>STATUS</th></tr></thead><tbody id="posStockRows"></tbody></table></div><div class="pos-panel"><h4>Recent demo transactions</h4><div id="posRecent" style="font-size:10px;color:#526276">No new demo sales yet.</div><p style="font-size:9px;color:#64748b;margin:12px 0 0">A production version can add user roles, receipt printing, tax configuration, supplier purchasing, audit logs and persistent database records.</p></div></div>
+<div class="demo-foot"><span>Interactive portfolio prototype · No real payment processing</span><span>Sample stock deduction occurs when a demo sale is completed.</span></div></div></div>
+</div></section>
+
 <section id="case-study"><div class="container"><div class="kicker">04 · Project case study</div><h2 class="title">The project, presented through STAR.</h2><p class="intro">A concise view of the operational challenge, development objective, solution delivered and reported outcome.</p>
 <div class="case"><div class="casehead"><div><h3>Charles Beyond Workforce Management System</h3><small>STAR case study · Workforce administration</small></div><span class="pill">PROJECT SHOWCASE</span></div>
 <div class="stargrid">
@@ -116,6 +135,36 @@ const demoSets={
 };
 function updateDemo(){const dept=document.getElementById('demoDepartment').value,period=document.getElementById('demoPeriod').value,d=demoSets[dept][period];['Headcount','Attendance','Leave','Pending'].forEach((k,i)=>document.getElementById('demo'+k).textContent=[d.head,d.att,d.leave,d.pending][i]);const max=Math.max(d.ops,d.sec,d.admin,1);[['Operations',d.ops],['Security',d.sec],['Admin',d.admin]].forEach(([n,v])=>{document.getElementById('bar'+n).style.width=(v/max*100)+'%';document.getElementById('val'+n).textContent=v;});}
 document.getElementById('demoDepartment').addEventListener('change',updateDemo);document.getElementById('demoPeriod').addEventListener('change',updateDemo);
+
+
+// POS demo: client-side sample data only; no live payment or database connection.
+const posInitial=[
+ {id:'SKU-1001',name:'Premium Coffee',category:'Grocery',price:185,stock:18},
+ {id:'SKU-1002',name:'Bottled Water',category:'Beverage',price:35,stock:42},
+ {id:'SKU-1003',name:'Energy Drink',category:'Beverage',price:65,stock:7},
+ {id:'SKU-1004',name:'Snack Pack',category:'Grocery',price:55,stock:24},
+ {id:'SKU-1005',name:'Hand Soap',category:'Personal Care',price:89,stock:5},
+ {id:'SKU-1006',name:'Tissue Pack',category:'Personal Care',price:48,stock:31}
+];
+let posItems=posInitial.map(x=>({...x})),posCart={},posSales=12450,posTransactions=38,posRecent=[];
+const posMoney=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function posRender(){
+ const q=(document.getElementById('posSearch')?.value||'').toLowerCase(),cat=document.getElementById('posCategory')?.value||'all';
+ const products=posItems.filter(x=>(cat==='all'||x.category===cat)&&(x.name.toLowerCase().includes(q)||x.id.toLowerCase().includes(q)));
+ document.getElementById('posProducts').innerHTML=products.map(x=>`<button class="pos-product" type="button" data-pos-add="${x.id}" ${x.stock<1?'disabled':''}><b>${x.name}</b><span>${x.id} · ${x.category}</span><strong>${posMoney(x.price)}</strong><small>${x.stock} in stock</small></button>`).join('')||'<p style="font-size:10px;color:#64748b">No matching products.</p>';
+ const entries=Object.entries(posCart).filter(([id,n])=>n>0),total=entries.reduce((a,[id,n])=>a+posItems.find(x=>x.id===id).price*n,0);
+ document.getElementById('posCart').innerHTML=entries.length?entries.map(([id,n])=>{const x=posItems.find(p=>p.id===id);return `<div class="cart-row"><div><b>${x.name}</b><small>${posMoney(x.price)} each</small></div><div class="qty-controls"><button type="button" data-pos-dec="${id}" aria-label="Decrease quantity">−</button><b>${n}</b><button type="button" data-pos-inc="${id}" aria-label="Increase quantity" ${n>=x.stock?'disabled':''}>+</button></div></div>`}).join(''):'<p style="font-size:10px;color:#64748b">Your cart is empty. Select a product to begin.</p>';
+ document.getElementById('posTotal').textContent=posMoney(total);document.getElementById('posCheckout').disabled=!entries.length;
+ document.getElementById('posStockRows').innerHTML=posItems.map(x=>`<tr><td>${x.name}</td><td>${x.id}</td><td>${x.stock}</td><td class="${x.stock<=8?'stock-low':''}">${x.stock<=8?'Low stock':'In stock'}</td></tr>`).join('');
+ document.getElementById('posSales').textContent=posMoney(posSales);document.getElementById('posTransactions').textContent=posTransactions;document.getElementById('posProductCount').textContent=posItems.length;document.getElementById('posLowStock').textContent=posItems.filter(x=>x.stock<=8).length;
+ document.getElementById('posRecent').innerHTML=posRecent.length?posRecent.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f6"><span>${x.id} · ${x.time}</span><b>${posMoney(x.total)}</b></div>`).join(''):'No new demo sales yet.';
+}
+document.getElementById('posProducts').addEventListener('click',e=>{const b=e.target.closest('[data-pos-add]');if(!b)return;const id=b.dataset.posAdd,x=posItems.find(p=>p.id===id);if(x&&((posCart[id]||0)<x.stock)){posCart[id]=(posCart[id]||0)+1;document.getElementById('posMessage').textContent=x.name+' added to cart.';posRender();}});
+document.getElementById('posCart').addEventListener('click',e=>{const inc=e.target.closest('[data-pos-inc]'),dec=e.target.closest('[data-pos-dec]');if(inc){const id=inc.dataset.posInc,x=posItems.find(p=>p.id===id);if(posCart[id]<x.stock)posCart[id]++;}if(dec){const id=dec.dataset.posDec;posCart[id]--;if(posCart[id]<=0)delete posCart[id];}posRender();});
+document.getElementById('posSearch').addEventListener('input',posRender);document.getElementById('posCategory').addEventListener('change',posRender);
+document.getElementById('posCheckout').addEventListener('click',()=>{const entries=Object.entries(posCart),total=entries.reduce((a,[id,n])=>a+posItems.find(x=>x.id===id).price*n,0);if(!entries.length)return;for(const [id,n] of entries){const x=posItems.find(p=>p.id===id);if(n>x.stock){document.getElementById('posMessage').textContent='Insufficient stock for '+x.name+'.';return;}}entries.forEach(([id,n])=>posItems.find(x=>x.id===id).stock-=n);posSales+=total;posTransactions++;posRecent.unshift({id:'DEMO-'+String(posTransactions).padStart(4,'0'),total,time:new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'})});posRecent=posRecent.slice(0,5);posCart={};document.getElementById('posMessage').textContent='Demo sale completed. Inventory has been deducted automatically.';posRender();});
+document.getElementById('posReset').addEventListener('click',()=>{posItems=posInitial.map(x=>({...x}));posCart={};posSales=12450;posTransactions=38;posRecent=[];document.getElementById('posMessage').textContent='Demo restored to its original sample data.';posRender();});
+posRender();
 
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const recipient='YOUR_PUBLIC_EMAIL@example.com';if(recipient==='YOUR_PUBLIC_EMAIL@example.com'){alert('Before publishing, replace YOUR_PUBLIC_EMAIL@example.com in the website code with your preferred public contact email.');return;}const d=new FormData(e.target);const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));location.href='mailto:'+recipient+'?subject='+encodeURIComponent('Charles Beyond portfolio enquiry')+'&body='+body;});
 </script>
